@@ -1,367 +1,2382 @@
-```html
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RunRune — Norse Running Saga, Hall of Records & Runes</title>
-  <!-- Tailwind CSS via CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Cinzel (Norse Headings), Plus Jakarta Sans (Body), JetBrains Mono (Timers/Paces/Runes) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RunRune — Forge Your Running Saga</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-basalt: #0c0e12;
+      --bg-oak: #14171f;
+      --bg-iron: #1c202b;
+      --bg-iron-hover: #242936;
+      --border-bronze: #3b3226;
+      --border-gold: #785a28;
+      --gold-primary: #d4a345;
+      --gold-bright: #f3c669;
+      --ice-primary: #4ea8de;
+      --ice-glow: rgba(78, 168, 222, 0.22);
+      --emerald-rune: #2ec4b6;
+      --crimson-warn: #e63946;
+      --text-parchment: #f1ece1;
+      --text-ash: #a5a096;
+      --text-muted: #6e6a63;
+      --shadow-heavy: 0 12px 32px rgba(0, 0, 0, 0.65);
+    }
 
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Plus Jakarta Sans', 'sans-serif'],
-            rune: ['Cinzel', 'serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            basalt: {
-              950: '#0d1115',
-              900: '#151b22',
-              850: '#182028',
-              800: '#1c242e',
-              700: '#25303d',
-            },
-            bronze: {
-              border: '#382e24',
-              forged: '#b87d32',
-            },
-            torch: {
-              gold: '#f0a838',
-              ice: '#5ce1e6',
-              emerald: '#34d399',
-              crimson: '#e05252',
-            }
-          }
-        }
-      }
-    };
-  </script>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-  <style>
-    /* Deep Charred Basalt & Torchlight Atmosphere */
-    body {
-      background-color: #0d1115;
-      background-image:
-        radial-gradient(circle at 50% -12%, rgba(240, 168, 56, 0.10), transparent 55%),
-        radial-gradient(circle at 88% 22%, rgba(92, 225, 230, 0.06), transparent 45%),
-        radial-gradient(circle at 12% 82%, rgba(184, 125, 50, 0.06), transparent 50%);
-    }
+    body {
+      background-color: var(--bg-basalt);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(212, 163, 69, 0.08), transparent 40%),
+        radial-gradient(circle at 85% 90%, rgba(78, 168, 222, 0.07), transparent 45%);
+      color: var(--text-parchment);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
 
-    /* Custom Scrollbars */
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #151b22; }
-    ::-webkit-scrollbar-thumb { background: #382e24; border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #f0a838; }
+    h1, h2, h3, h4, .norse-font {
+      font-family: 'Cinzel', Georgia, serif;
+      letter-spacing: 0.03em;
+    }
 
-    /* Weathered Oak/Iron Panels with Forged Bronze Borders */
-    .norse-card {
-      background: linear-gradient(180deg, rgba(28, 36, 46, 0.94) 0%, rgba(21, 27, 34, 0.98) 100%);
-      border: 1px solid #382e24;
-      box-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(240, 168, 56, 0.08);
-    }
+    .hidden {
+      display: none !important;
+    }
 
-    .norse-card-bronze {
-      background: linear-gradient(180deg, rgba(28, 36, 46, 0.96) 0%, rgba(21, 27, 34, 0.98) 100%);
-      border: 1px solid rgba(184, 125, 50, 0.55);
-      box-shadow: 0 0 34px rgba(240, 168, 56, 0.12), inset 0 1px 0 rgba(240, 168, 56, 0.14);
-    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.25rem;
+    }
 
-    .ice-glow {
-      box-shadow: 0 0 24px rgba(92, 225, 230, 0.18);
-    }
+    /* Decorative Runic Banner */
+    .rune-divider {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--gold-primary);
+      font-size: 0.85rem;
+      letter-spacing: 0.28em;
+      margin: 1rem 0;
+      opacity: 0.8;
+    }
 
-    .mythic-glow {
-      box-shadow: 0 0 32px rgba(240, 168, 56, 0.30);
-    }
+    .rune-divider::before,
+    .rune-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border-gold), transparent);
+    }
 
-    .epic-glow {
-      box-shadow: 0 0 26px rgba(168, 85, 247, 0.24);
-    }
+    /* Cards */
+    .saga-card {
+      background: linear-gradient(180deg, var(--bg-oak), #10131a);
+      border: 1px solid var(--border-bronze);
+      border-radius: 10px;
+      padding: 1.4rem;
+      box-shadow: var(--shadow-heavy);
+      position: relative;
+    }
 
-    /* Runic Divider Ornament */
-    .runic-divider {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      color: #b87d32;
-      font-family: 'Cinzel', serif;
-      font-size: 0.75rem;
-      letter-spacing: 0.25em;
-    }
-    .runic-divider::before,
-    .runic-divider::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, #b87d32, rgba(92, 225, 230, 0.45), #b87d32, transparent);
-    }
+    .saga-card::before {
+      content: "᛭";
+      position: absolute;
+      top: 8px;
+      right: 12px;
+      color: var(--border-gold);
+      font-size: 0.85rem;
+      opacity: 0.65;
+    }
 
-    /* Custom Range Slider Thumb */
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #f0a838, #b87d32);
-      cursor: pointer;
-      border: 3px solid #0d1115;
-      box-shadow: 0 0 14px rgba(240, 168, 56, 0.75);
-    }
-    input[type="range"]::-moz-range-thumb {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #f0a838, #b87d32);
-      cursor: pointer;
-      border: 3px solid #0d1115;
-      box-shadow: 0 0 14px rgba(240, 168, 56, 0.75);
-    }
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.65rem 1.15rem;
+      border-radius: 7px;
+      border: 1px solid var(--border-gold);
+      background: var(--bg-iron);
+      color: var(--text-parchment);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
 
-    @keyframes popSlideUp {
-      0% { opacity: 0; transform: translateY(18px) scale(0.95); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    .toast-enter {
-      animation: popSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
+    .btn:hover {
+      background: var(--bg-iron-hover);
+      border-color: var(--gold-primary);
+    }
 
-    @media print {
-      body { background: #ffffff !important; color: #0f172a !important; }
-      .no-print { display: none !important; }
-      .print-card {
-        border: 1px solid #cbd5e1 !important;
-        background: #ffffff !important;
-        color: #0f172a !important;
-        break-inside: avoid;
-      }
-    }
-  </style>
+    .btn-gold {
+      background: linear-gradient(135deg, #b8862d, #d4a345);
+      color: #0e0c08;
+      border-color: var(--gold-bright);
+      font-weight: 700;
+    }
+
+    .btn-gold:hover {
+      background: linear-gradient(135deg, #ca9636, #e5b75a);
+      transform: translateY(-1px);
+    }
+
+    .btn-ice {
+      background: rgba(78, 168, 222, 0.14);
+      border-color: var(--ice-primary);
+      color: #b8e2fc;
+    }
+
+    .btn-ice:hover {
+      background: rgba(78, 168, 222, 0.25);
+    }
+
+    .btn-sm {
+      padding: 0.4rem 0.75rem;
+      font-size: 0.8rem;
+    }
+
+    /* Form Controls */
+    label.field-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-ash);
+      margin-bottom: 0.45rem;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="date"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      background: #0b0d11;
+      border: 1px solid var(--border-bronze);
+      border-radius: 7px;
+      padding: 0.65rem 0.8rem;
+      color: var(--text-parchment);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--gold-primary);
+      box-shadow: 0 0 0 2px rgba(212, 163, 69, 0.2);
+    }
+
+    /* Setup Wizard */
+    .setup-header {
+      text-align: center;
+      padding: 1.5rem 0 1rem;
+    }
+
+    .setup-header .brand-glyph {
+      font-size: 1.5rem;
+      color: var(--gold-primary);
+      letter-spacing: 0.35em;
+      margin-bottom: 0.35rem;
+    }
+
+    .setup-header h1 {
+      font-size: 2.2rem;
+      color: var(--gold-bright);
+    }
+
+    .setup-header p {
+      color: var(--text-ash);
+      max-width: 600px;
+      margin: 0.4rem auto 0;
+    }
+
+    .setup-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      margin-top: 1rem;
+    }
+
+    @media (min-width: 820px) {
+      .setup-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .setup-full {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .distance-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.65rem;
+    }
+
+    @media (min-width: 520px) {
+      .distance-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .choice-tile {
+      background: var(--bg-iron);
+      border: 1px solid var(--border-bronze);
+      border-radius: 8px;
+      padding: 0.85rem 0.65rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .choice-tile:hover {
+      border-color: var(--gold-primary);
+    }
+
+    .choice-tile.active {
+      background: rgba(212, 163, 69, 0.16);
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 14px rgba(212, 163, 69, 0.22);
+    }
+
+    .choice-tile .tile-title {
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--gold-bright);
+    }
+
+    .choice-tile .tile-sub {
+      font-size: 0.78rem;
+      color: var(--text-ash);
+      margin-top: 0.2rem;
+    }
+
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .mode-tab {
+      padding: 0.55rem;
+      border-radius: 7px;
+      border: 1px solid var(--border-bronze);
+      background: #0d1016;
+      color: var(--text-ash);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .mode-tab.active {
+      background: rgba(212, 163, 69, 0.16);
+      border-color: var(--gold-primary);
+      color: var(--gold-bright);
+    }
+
+    .recommend-box {
+      margin-top: 0.85rem;
+      padding: 0.85rem;
+      border-radius: 8px;
+      background: rgba(78, 168, 222, 0.1);
+      border: 1px solid rgba(78, 168, 222, 0.4);
+      font-size: 0.86rem;
+    }
+
+    .freq-pills {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.85rem;
+    }
+
+    .freq-pill {
+      padding: 0.42rem 0.8rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-bronze);
+      background: var(--bg-iron);
+      color: var(--text-parchment);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .freq-pill.active {
+      background: var(--gold-primary);
+      color: #0e0c08;
+      border-color: var(--gold-bright);
+    }
+
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 0.4rem;
+    }
+
+    .day-check {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0.55rem 0.25rem;
+      border-radius: 7px;
+      border: 1px solid var(--border-bronze);
+      background: #0d1016;
+      cursor: pointer;
+      user-select: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .day-check input {
+      margin-bottom: 0.25rem;
+      accent-color: var(--gold-primary);
+    }
+
+    .day-check.checked {
+      background: rgba(212, 163, 69, 0.16);
+      border-color: var(--gold-primary);
+      color: var(--gold-bright);
+    }
+
+    /* Main Dashboard Header */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      padding: 1rem 1.25rem;
+      background: linear-gradient(180deg, #161a24, #10131b);
+      border: 1px solid var(--border-gold);
+      border-radius: 10px;
+      margin-bottom: 1.15rem;
+    }
+
+    .brand-cluster h1 {
+      font-size: 1.55rem;
+      color: var(--gold-bright);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .brand-cluster .subtitle {
+      font-size: 0.82rem;
+      color: var(--text-ash);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .unit-switch {
+      display: inline-flex;
+      border: 1px solid var(--border-bronze);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .unit-switch button {
+      background: #0d1016;
+      color: var(--text-ash);
+      border: none;
+      padding: 0.42rem 0.65rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .unit-switch button.active {
+      background: var(--gold-primary);
+      color: #0d0b07;
+    }
+
+    /* KPI Stats */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.8rem;
+      margin-bottom: 1.15rem;
+    }
+
+    @media (min-width: 720px) {
+      .stats-row {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .stat-box {
+      background: var(--bg-oak);
+      border: 1px solid var(--border-bronze);
+      border-radius: 9px;
+      padding: 0.9rem 1rem;
+    }
+
+    .stat-box .stat-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-ash);
+    }
+
+    .stat-box .stat-val {
+      font-family: 'Cinzel', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      margin-top: 0.2rem;
+    }
+
+    .stat-box .stat-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding-bottom: 0.35rem;
+      margin-bottom: 1.15rem;
+      border-bottom: 1px solid var(--border-bronze);
+    }
+
+    .nav-tab {
+      padding: 0.6rem 1rem;
+      border-radius: 7px 7px 0 0;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-ash);
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .nav-tab:hover {
+      color: var(--text-parchment);
+    }
+
+    .nav-tab.active {
+      background: var(--bg-oak);
+      border-color: var(--border-gold);
+      border-bottom-color: var(--bg-oak);
+      color: var(--gold-bright);
+    }
+
+    /* Week Selector Pills */
+    .week-strip {
+      display: flex;
+      gap: 0.45rem;
+      overflow-x: auto;
+      padding: 0.35rem 0 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .week-pill {
+      min-width: 78px;
+      padding: 0.5rem 0.65rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-bronze);
+      background: var(--bg-oak);
+      color: var(--text-parchment);
+      text-align: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .week-pill.active {
+      border-color: var(--gold-bright);
+      background: rgba(212, 163, 69, 0.16);
+    }
+
+    .week-pill.completed {
+      border-color: var(--emerald-rune);
+    }
+
+    .week-pill .wp-num {
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .week-pill .wp-phase {
+      font-size: 0.68rem;
+      color: var(--text-ash);
+      text-transform: uppercase;
+    }
+
+    /* Workout Cards */
+    .workout-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.8rem;
+    }
+
+    @media (min-width: 780px) {
+      .workout-list {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .workout-card {
+      background: var(--bg-oak);
+      border: 1px solid var(--border-bronze);
+      border-left: 4px solid var(--gold-primary);
+      border-radius: 9px;
+      padding: 1rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.7rem;
+    }
+
+    .workout-card.type-long {
+      border-left-color: var(--ice-primary);
+    }
+
+    .workout-card.type-speed {
+      border-left-color: var(--crimson-warn);
+    }
+
+    .workout-card.done {
+      opacity: 0.84;
+      border-left-color: var(--emerald-rune);
+      background: rgba(46, 196, 182, 0.05);
+    }
+
+    .wc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .wc-day {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--gold-primary);
+      letter-spacing: 0.05em;
+    }
+
+    .wc-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-top: 0.15rem;
+    }
+
+    .wc-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: var(--bg-iron);
+      border: 1px solid var(--border-bronze);
+      color: var(--text-ash);
+      white-space: nowrap;
+    }
+
+    .wc-desc {
+      font-size: 0.86rem;
+      color: var(--text-ash);
+    }
+
+    .wc-note-preview {
+      font-size: 0.8rem;
+      color: #b8e2fc;
+      background: rgba(78, 168, 222, 0.09);
+      border-left: 2px solid var(--ice-primary);
+      padding: 0.35rem 0.6rem;
+      border-radius: 4px;
+    }
+
+    .wc-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 0.55rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.86rem;
+    }
+
+    .check-label input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--emerald-rune);
+      cursor: pointer;
+    }
+
+    /* Hall of Records (PBs) */
+    .pb-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .pb-card {
+      background: var(--bg-oak);
+      border: 1px solid var(--border-gold);
+      border-radius: 9px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .pb-dist {
+      font-family: 'Cinzel', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+    }
+
+    .pb-time {
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .pb-meta {
+      font-size: 0.8rem;
+      color: var(--text-ash);
+    }
+
+    /* 24-Rune Sanctum */
+    .rune-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1rem;
+    }
+
+    .rune-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .rune-card {
+      background: var(--bg-oak);
+      border: 1px solid var(--border-bronze);
+      border-radius: 9px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      opacity: 0.68;
+      transition: all 0.2s ease;
+    }
+
+    .rune-card.unlocked {
+      opacity: 1;
+      border-color: var(--gold-primary);
+      background: linear-gradient(180deg, rgba(212, 163, 69, 0.12), var(--bg-oak));
+      box-shadow: 0 0 18px rgba(212, 163, 69, 0.14);
+    }
+
+    .rune-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .rune-glyph {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background: #0b0d11;
+      border: 1px solid var(--border-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      color: var(--gold-bright);
+    }
+
+    .rarity-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 0.18rem 0.5rem;
+      border-radius: 4px;
+      letter-spacing: 0.05em;
+    }
+
+    .rarity-Common { background: #262b36; color: #cbd5e1; }
+    .rarity-Rare { background: rgba(78, 168, 222, 0.2); color: #7dd3fc; }
+    .rarity-Epic { background: rgba(168, 85, 247, 0.22); color: #d8b4fe; }
+    .rarity-Mythic { background: rgba(212, 163, 69, 0.25); color: var(--gold-bright); }
+
+    .rune-progress-bar {
+      height: 6px;
+      background: #0b0d11;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 0.25rem;
+    }
+
+    .rune-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold-primary), var(--emerald-rune));
+    }
+
+    /* Pace Table */
+    .pace-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 760px) {
+      .pace-grid {
+        grid-template-columns: 320px 1fr;
+      }
+    }
+
+    table.saga-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    table.saga-table th,
+    table.saga-table td {
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border-bronze);
+    }
+
+    table.saga-table th {
+      color: var(--gold-primary);
+      font-family: 'Cinzel', serif;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+    }
+
+    /* Footer */
+    .app-footer {
+      margin-top: 2.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-bronze);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 7, 10, 0.82);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 900;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 460px;
+      background: var(--bg-oak);
+      border: 1px solid var(--border-gold);
+      border-radius: 10px;
+      padding: 1.35rem;
+      box-shadow: var(--shadow-heavy);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    /* Toast */
+    .toast-stack {
+      position: fixed;
+      bottom: 1.15rem;
+      right: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      z-index: 1000;
+      max-width: 340px;
+    }
+
+    .toast {
+      background: #161b26;
+      border: 1px solid var(--gold-bright);
+      border-left: 4px solid var(--gold-bright);
+      color: var(--text-parchment);
+      padding: 0.75rem 0.95rem;
+      border-radius: 8px;
+      box-shadow: var(--shadow-heavy);
+      font-size: 0.85rem;
+      animation: slideIn 0.25s ease;
+    }
+
+    @keyframes slideIn {
+      from { transform: translateY(14px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @media print {
+      .top-bar .header-actions, .nav-tabs, .week-strip, .app-footer, .wc-actions button {
+        display: none !important;
+      }
+      body { background: #fff; color: #000; }
+      .saga-card, .workout-card { border: 1px solid #ccc; background: #fff; color: #000; box-shadow: none; }
+    }
+  </style>
 </head>
-<body class="text-slate-100 font-sans antialiased min-h-screen selection:bg-[#f0a838] selection:text-[#0d1115]">
+<body>
 
-  <!-- Bottom-Right Toast Container (Runes, PBs, Garmin Sync & Notes) -->
-  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+  <!-- =========================================================
+       PAGE 1: SETUP WIZARD
+       ========================================================= -->
+  <div id="page-setup" class="container">
+    <div class="setup-header">
+      <div class="brand-glyph">ᚱ ᚢ ᚾ ᚱ ᚢ ᚾ ᛖ</div>
+      <h1>RunRune</h1>
+      <p>Carve your training saga. Choose your target distance, forge your weekly schedule, and link your Garmin watch.</p>
+      <div id="setup-back-wrap" class="hidden" style="margin-top: 0.85rem;">
+        <button type="button" id="btn-back-to-app" class="btn btn-sm">← Back to Active Saga</button>
+      </div>
+    </div>
 
-  <!-- =====================================================================
-       MODAL: BACKUP & DATA (#modal-backup)
-  ====================================================================== -->
-  <div id="modal-backup" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 no-print">
-    <div class="norse-card-bronze rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-5">
-      <div class="flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-[#f0a838]/15 border border-[#b87d32]/50 flex items-center justify-center text-[#f0a838]">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
-              <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
-              <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
-            </svg>
-          </div>
-          <div>
-            <h3 class="font-rune text-base font-bold text-[#f0a838] tracking-wide">Saga Vault & Backup</h3>
-            <p class="text-[11px] text-slate-400">Export or restore your training plan, PBs & awakened runes</p>
-          </div>
-        </div>
-        <button type="button" id="closeBackupModalBtn" class="w-8 h-8 rounded-lg hover:bg-basalt-800 text-slate-400 hover:text-[#f0a838] text-xl leading-none flex items-center justify-center cursor-pointer">&times;</button>
-      </div>
+    <div class="rune-divider">ᚠ ᚢ ᚦ ᚨ ᚱ ᚲ</div>
 
-      <div class="space-y-3">
-        <button type="button" id="btn-export-json" class="w-full flex items-center justify-between p-3.5 rounded-xl bg-basalt-950 hover:bg-basalt-800 border border-[#382e24] hover:border-[#b87d32] transition text-left cursor-pointer group">
-          <div>
-            <div class="text-xs font-bold text-[#f0a838] group-hover:text-amber-300">Export JSON Backup</div>
-            <div class="text-[11px] text-slate-400 mt-0.5">Download your active schedule, PBs, notes, and completed runs.</div>
-          </div>
-          <span class="font-mono text-[#f0a838] text-sm font-bold">↓</span>
-        </button>
+    <div class="setup-grid">
+      <!-- Card 1: Distance & Experience -->
+      <div class="saga-card">
+        <h3 style="color: var(--gold-bright); margin-bottom: 0.85rem;">1. Choose Your Quest Distance</h3>
+        <div class="distance-grid" id="distance-choices">
+          <div class="choice-tile active" data-dist="5k">
+            <div class="tile-title">5K</div>
+            <div class="tile-sub">3.1 mi • Swift Raid</div>
+          </div>
+          <div class="choice-tile" data-dist="10k">
+            <div class="tile-title">10K</div>
+            <div class="tile-sub">6.2 mi • Shield Wall</div>
+          </div>
+          <div class="choice-tile" data-dist="half">
+            <div class="tile-title">Half</div>
+            <div class="tile-sub">21.1 km • Fjord March</div>
+          </div>
+          <div class="choice-tile" data-dist="marathon">
+            <div class="tile-title">Marathon</div>
+            <div class="tile-sub">42.2 km • Valhalla</div>
+          </div>
+        </div>
 
-        <label class="w-full flex items-center justify-between p-3.5 rounded-xl bg-basalt-950 hover:bg-basalt-800 border border-[#382e24] hover:border-[#5ce1e6]/50 transition text-left cursor-pointer group">
-          <div>
-            <div class="text-xs font-bold text-[#5ce1e6] group-hover:text-cyan-200">Import JSON Backup</div>
-            <div class="text-[11px] text-slate-400 mt-0.5">Restore a previously saved RunRune JSON backup file.</div>
-          </div>
-          <span class="font-mono text-[#5ce1e6] text-sm font-bold">↑</span>
-          <input type="file" id="importJsonInput" accept=".json" class="hidden" />
-        </label>
-      </div>
+        <div style="margin-top: 1.15rem;">
+          <label class="field-label" for="setup-level">Warrior Experience Level</label>
+          <select id="setup-level">
+            <option value="beginner">Thrall / Beginner (Building base endurance safely)</option>
+            <option value="intermediate" selected>Karl / Intermediate (Comfortable running 30+ mins)</option>
+            <option value="advanced">Jarl / Advanced (Higher volume & sharper tempo work)</option>
+          </select>
+        </div>
+      </div>
 
-      <div id="backupStatusText" class="hidden text-xs font-medium px-3 py-2 rounded-xl bg-[#34d399]/10 border border-[#34d399]/30 text-[#34d399]"></div>
+      <!-- Card 2: Timeline Mode -->
+      <div class="saga-card">
+        <h3 style="color: var(--gold-bright); margin-bottom: 0.85rem;">2. Saga Timeline</h3>
+        <div class="mode-tabs">
+          <button type="button" class="mode-tab active" data-mode="weeks">Choose Weeks</button>
+          <button type="button" class="mode-tab" data-mode="race">I Have a Race Date</button>
+        </div>
 
-      <div class="flex justify-end pt-1">
-        <button type="button" id="doneBackupModalBtn" class="px-4 py-2 rounded-xl bg-basalt-800 hover:bg-basalt-700 text-slate-200 text-xs font-semibold transition cursor-pointer">Close</button>
-      </div>
-    </div>
-  </div>
+        <!-- Mode A: Slider -->
+        <div id="timeline-weeks-panel">
+          <label class="field-label" for="setup-weeks">
+            Plan Duration: <span id="weeks-display" style="color: var(--gold-bright);">10 Weeks</span>
+          </label>
+          <input type="range" id="setup-weeks" min="4" max="24" value="10" style="width: 100%; accent-color: var(--gold-primary);" />
+          <div style="display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--text-muted); margin-top: 0.25rem;">
+            <span>4 wks (Sprint)</span>
+            <span id="weeks-hint" style="color: var(--ice-primary);">Recommended build</span>
+            <span>24 wks (Epic)</span>
+          </div>
 
-  <!-- =====================================================================
-       MODAL: POST-RUN SAGA NOTES (#notesModal)
-  ====================================================================== -->
-  <div id="notesModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 no-print">
-    <div class="norse-card-bronze rounded-2xl max-w-md w-full p-6 shadow-2xl">
-      <div class="flex items-center justify-between mb-2">
-        <h3 id="notesModalTitle" class="font-rune text-base font-bold text-[#f0a838]">Saga Chronicle Note</h3>
-        <button type="button" id="closeNotesBtn" class="w-8 h-8 rounded-lg hover:bg-basalt-800 text-slate-400 hover:text-[#f0a838] text-xl leading-none flex items-center justify-center cursor-pointer">&times;</button>
-      </div>
-      <p class="text-xs text-slate-400 mb-3">Record how your legs, breath, and pace felt on this trial.</p>
-      <textarea id="notesTextarea" rows="4" placeholder="e.g. Held steady cadence into the headwind, strong final 2 km..." class="w-full bg-basalt-950 border border-[#382e24] focus:border-[#f0a838] rounded-xl p-3 text-sm text-slate-100 outline-none mb-4"></textarea>
-      <div class="flex justify-end gap-2">
-        <button type="button" id="cancelNotesBtn" class="px-4 py-2 rounded-xl bg-basalt-800 hover:bg-basalt-700 text-slate-300 text-xs font-semibold transition cursor-pointer">Cancel</button>
-        <button type="button" id="saveNotesBtn" class="px-4 py-2 rounded-xl bg-gradient-to-r from-[#f0a838] to-[#b87d32] hover:brightness-110 text-[#0d1115] text-xs font-extrabold transition cursor-pointer">Save Note</button>
-      </div>
-    </div>
-  </div>
+          <div style="margin-top: 0.9rem;">
+            <label class="field-label" for="setup-start-date-manual">Training Start Date</label>
+            <input type="date" id="setup-start-date-manual" />
+          </div>
+        </div>
 
-  <!-- =====================================================================
-       MODAL: LOG / UPDATE PERSONAL BEST (#pbModal)
-  ====================================================================== -->
-  <div id="pbModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 no-print">
-    <div class="norse-card-bronze rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between">
-        <div>
-          <h3 id="pbModalTitle" class="font-rune text-base font-bold text-[#f0a838]">Carve Personal Best</h3>
-          <p id="pbModalSubtitle" class="text-[11px] text-slate-400">Inscribe your fastest official or time-trial finish.</p>
-        </div>
-        <button type="button" id="closePbModalBtn" class="w-8 h-8 rounded-lg hover:bg-basalt-800 text-slate-400 hover:text-[#f0a838] text-xl leading-none flex items-center justify-center cursor-pointer">&times;</button>
-      </div>
+        <!-- Mode B: Race Date -->
+        <div id="timeline-race-panel" class="hidden">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem;">
+            <div>
+              <label class="field-label" for="setup-race-date">Target Race Date</label>
+              <input type="date" id="setup-race-date" />
+            </div>
+            <div>
+              <label class="field-label" for="setup-race-start">Your Start Date</label>
+              <input type="date" id="setup-race-start" />
+            </div>
+          </div>
 
-      <!-- Custom Distance Fields -->
-      <div id="pbCustomFields" class="hidden grid-cols-1 sm:grid-cols-3 gap-2.5 bg-basalt-950 p-3 rounded-xl border border-[#382e24]">
-        <div class="sm:col-span-3">
-          <label for="pbCustomLabelInput" class="block text-[11px] font-semibold text-slate-400 mb-1">Distance / Trial Name</label>
-          <input type="text" id="pbCustomLabelInput" placeholder="e.g. 15K Fjord Trail, 5 Mile, 3000m" class="w-full bg-basalt-900 border border-[#382e24] focus:border-[#f0a838] rounded-lg px-3 py-2 text-xs text-slate-100 outline-none" />
-        </div>
-        <div class="sm:col-span-2">
-          <label for="pbCustomDistInput" class="block text-[11px] font-semibold text-slate-400 mb-1">Distance</label>
-          <input type="number" id="pbCustomDistInput" step="0.01" min="0.1" placeholder="e.g. 15" class="w-full bg-basalt-900 border border-[#382e24] focus:border-[#f0a838] rounded-lg px-3 py-2 font-mono text-xs text-slate-100 outline-none" />
-        </div>
-        <div>
-          <label for="pbCustomUnitSelect" class="block text-[11px] font-semibold text-slate-400 mb-1">Unit</label>
-          <select id="pbCustomUnitSelect" class="w-full bg-basalt-900 border border-[#382e24] focus:border-[#f0a838] rounded-lg px-2 py-2 text-xs text-slate-100 outline-none">
-            <option value="km">km</option>
-            <option value="mi">mi</option>
-          </select>
-        </div>
-      </div>
+          <div id="race-recommend-box" class="recommend-box">
+            <div id="race-recommend-text" style="color: var(--text-parchment);">Select your race date to calculate your recommended start date.</div>
+            <button type="button" id="btn-apply-rec-start" class="btn btn-ice btn-sm" style="margin-top: 0.55rem;">Use Recommended Start Date</button>
+          </div>
+        </div>
+      </div>
 
-      <!-- Finish Time Inputs (HH : MM : SS) -->
-      <div>
-        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Finish Time (Hours : Minutes : Seconds)</label>
-        <div class="grid grid-cols-3 gap-2">
-          <div>
-            <input type="number" id="pbHoursInput" min="0" max="24" value="0" aria-label="Hours" class="w-full bg-basalt-950 border border-[#382e24] focus:border-[#f0a838] rounded-xl py-2.5 text-center font-mono text-base font-extrabold text-[#f0a838] outline-none" />
-            <span class="block text-center font-mono text-[10px] text-slate-500 mt-1">HH</span>
-          </div>
-          <div>
-            <input type="number" id="pbMinutesInput" min="0" max="59" value="22" aria-label="Minutes" class="w-full bg-basalt-950 border border-[#382e24] focus:border-[#f0a838] rounded-xl py-2.5 text-center font-mono text-base font-extrabold text-[#f0a838] outline-none" />
-            <span class="block text-center font-mono text-[10px] text-slate-500 mt-1">MM</span>
-          </div>
-          <div>
-            <input type="number" id="pbSecondsInput" min="0" max="59" value="30" aria-label="Seconds" class="w-full bg-basalt-950 border border-[#382e24] focus:border-[#f0a838] rounded-xl py-2.5 text-center font-mono text-base font-extrabold text-[#f0a838] outline-none" />
-            <span class="block text-center font-mono text-[10px] text-slate-500 mt-1">SS</span>
-          </div>
-        </div>
-      </div>
+      <!-- Card 3: Weekly Run Days & Long Run -->
+      <div class="saga-card">
+        <h3 style="color: var(--gold-bright); margin-bottom: 0.85rem;">3. Training Days & Long Run</h3>
+        <label class="field-label">Runs Per Week: <span id="freq-display" style="color: var(--gold-bright);">3 Days</span></label>
+        <div class="freq-pills" id="freq-pills">
+          <button type="button" class="freq-pill" data-freq="2">2</button>
+          <button type="button" class="freq-pill active" data-freq="3">3</button>
+          <button type="button" class="freq-pill" data-freq="4">4</button>
+          <button type="button" class="freq-pill" data-freq="5">5</button>
+          <button type="button" class="freq-pill" data-freq="6">6</button>
+          <button type="button" class="freq-pill" data-freq="7">7</button>
+        </div>
 
-      <!-- Date Achieved -->
-      <div>
-        <label for="pbDateInput" class="block text-xs font-semibold text-slate-300 mb-1">Date Achieved</label>
-        <input type="date" id="pbDateInput" class="w-full bg-basalt-950 border border-[#382e24] focus:border-[#f0a838] rounded-xl px-3.5 py-2 font-mono text-xs text-slate-100 outline-none [color-scheme:dark]" />
-      </div>
+        <label class="field-label">Select Exact Training Days (Min 2)</label>
+        <div class="days-grid" id="days-checkboxes">
+          <label class="day-check checked"><input type="checkbox" value="1" checked />Mon</label>
+          <label class="day-check"><input type="checkbox" value="2" />Tue</label>
+          <label class="day-check checked"><input type="checkbox" value="3" checked />Wed</label>
+          <label class="day-check"><input type="checkbox" value="4" />Thu</label>
+          <label class="day-check"><input type="checkbox" value="5" />Fri</label>
+          <label class="day-check"><input type="checkbox" value="6" />Sat</label>
+          <label class="day-check checked"><input type="checkbox" value="0" checked />Sun</label>
+        </div>
 
-      <!-- Optional Notes -->
-      <div>
-        <label for="pbNotesInput" class="block text-xs font-semibold text-slate-300 mb-1">Saga Notes (optional)</label>
-        <input type="text" id="pbNotesInput" placeholder="e.g. Flat coastal course, negative split final 2K" class="w-full bg-basalt-950 border border-[#382e24] focus:border-[#f0a838] rounded-xl px-3.5 py-2 text-xs text-slate-100 outline-none" />
-      </div>
+        <div style="margin-top: 0.95rem;">
+          <label class="field-label" for="setup-long-day">Preferred Long Run Day</label>
+          <select id="setup-long-day"></select>
+        </div>
+      </div>
 
-      <div id="pbValidationMsg" class="hidden text-xs font-semibold text-[#e05252] bg-[#e05252]/10 border border-[#e05252]/35 rounded-xl px-3 py-2"></div>
+      <!-- Card 4: Garmin Connect Bridge -->
+      <div class="saga-card">
+        <h3 style="color: var(--gold-bright); margin-bottom: 0.45rem;">4. Garmin Connect Bridge (Optional)</h3>
+        <p style="font-size: 0.83rem; color: var(--text-ash); margin-bottom: 0.85rem;">
+          Link your Cloudflare Worker URL to auto-sync runs from Garmin Connect with one tap on the main dashboard.
+        </p>
 
-      <div class="flex items-center justify-between gap-2 pt-2 border-t border-[#382e24]">
-        <button type="button" id="deletePbBtn" class="hidden px-3 py-2 rounded-xl bg-[#e05252]/15 hover:bg-[#e05252]/25 border border-[#e05252]/40 text-[#e05252] text-xs font-semibold transition cursor-pointer">
-          Clear Record
-        </button>
-        <div class="flex items-center gap-2 ml-auto">
-          <button type="button" id="cancelPbModalBtn" class="px-4 py-2 rounded-xl bg-basalt-800 hover:bg-basalt-700 text-slate-300 text-xs font-semibold transition cursor-pointer">Cancel</button>
-          <button type="button" id="savePbModalBtn" class="px-4 py-2 rounded-xl bg-gradient-to-r from-[#f0a838] to-[#b87d32] hover:brightness-110 text-[#0d1115] text-xs font-extrabold transition cursor-pointer">Save Record</button>
-        </div>
-      </div>
-    </div>
-  </div>
+        <div style="margin-bottom: 0.7rem;">
+          <label class="field-label" for="garmin-worker-url">Cloudflare Worker URL</label>
+          <input type="text" id="garmin-worker-url" placeholder="https://runrune-garmin-proxy.yourname.workers.dev" />
+        </div>
 
+        <div style="margin-bottom: 0.8rem;">
+          <label class="field-label" for="garmin-app-secret">Worker Passphrase (APP_SECRET)</label>
+          <input type="password" id="garmin-app-secret" placeholder="e.g. valhalla-2026" />
+        </div>
 
-  <!-- =====================================================================
-       PAGE 1: DEDICATED FULL-SCREEN SETUP WIZARD (#page-setup)
-  ====================================================================== -->
-  <section id="page-setup" class="min-h-screen flex flex-col justify-between py-6 sm:py-10 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-3xl mx-auto w-full space-y-6">
+        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center;">
+          <button type="button" id="btn-save-garmin" class="btn btn-ice btn-sm">Save Garmin Connection</button>
+          <button type="button" id="btn-test-sample-sync" class="btn btn-sm">Test Sample Sync</button>
+          <span id="garmin-setup-status" style="font-size: 0.78rem; color: var(--emerald-rune);"></span>
+        </div>
+      </div>
 
-      <!-- Viking Brand Header -->
-      <div class="flex items-center justify-between gap-4">
-        <div class="flex items-center gap-3.5">
-          <!-- Forged Shield & Bindrune Crest -->
-          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#f0a838] via-[#b87d32] to-[#382e24] p-0.5 shadow-lg shadow-[#f0a838]/20">
-            <div class="w-full h-full bg-basalt-950 rounded-[14px] flex items-center justify-center">
-              <svg class="w-7 h-7 text-[#f0a838]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
-                <path d="M10 7v10M10 7l4.5 3.5L10 13.5M12.5 12l2.5 5" stroke="#5ce1e6" stroke-width="1.8"/>
-              </svg>
-            </div>
-          </div>
-          <div>
-            <div class="flex items-center gap-2.5">
-              <span class="font-rune text-2xl sm:text-3xl font-black tracking-widest bg-gradient-to-r from-[#f0a838] via-amber-300 to-[#5ce1e6] bg-clip-text text-transparent">RUNRUNE</span>
-              <span class="hidden sm:inline-block font-mono text-xs tracking-[0.22em] text-[#b87d32]">ᚱᚢᚾᚱᚢᚾᛖ</span>
-            </div>
-            <p class="text-xs text-slate-400">Norse Endurance Architect & Runic Trial Forger</p>
-          </div>
-        </div>
+      <!-- Launch Action -->
+      <div class="setup-full" style="text-align: center; margin-top: 0.35rem;">
+        <button type="button" id="btn-forge-plan" class="btn btn-gold" style="padding: 0.95rem 2.2rem; font-size: 1.05rem;">
+          ⚔️ Forge My Training Plan →
+        </button>
+      </div>
+    </div>
+  </div>
 
-        <!-- Shown only when editing an existing plan -->
-        <button type="button" id="cancelSetupBtn" class="hidden px-4 py-2.5 rounded-xl bg-basalt-900 hover:bg-basalt-800 border border-[#b87d32]/60 text-xs font-bold text-[#f0a838] transition cursor-pointer">
-          ← Back to Active Plan
-        </button>
-      </div>
+  <!-- =========================================================
+       PAGE 2: MAIN TRAINING DASHBOARD
+       ========================================================= -->
+  <div id="page-app" class="container hidden">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand-cluster">
+        <h1><span>ᚱ</span> RunRune</h1>
+        <div class="subtitle" id="header-plan-summary">Half Marathon • 12-Week Saga</div>
+      </div>
 
-      <!-- Main Setup Card -->
-      <div class="norse-card-bronze rounded-3xl p-5 sm:p-8 space-y-7 relative overflow-hidden">
-        <!-- Decorative Elder Futhark Watermark -->
-        <div class="pointer-events-none select-none absolute top-3 right-5 font-mono text-3xl text-[#f0a838]/10">ᚱᚢᚾᚱᚢᚾᛖ</div>
+      <div class="header-actions">
+        <div class="unit-switch" role="group" aria-label="Distance Unit">
+          <button type="button" id="unit-km" class="active">KM</button>
+          <button type="button" id="unit-mi">MI</button>
+        </div>
+        <button type="button" id="btn-sync-runs" class="btn btn-ice btn-sm">⌚ Sync Runs</button>
+        <button type="button" id="btn-edit-setup" class="btn btn-sm">⚙ Edit Plan</button>
+      </div>
+    </header>
 
-        <div>
-          <span class="inline-flex items-center gap-1.5 text-[11px] font-rune font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-[#f0a838]/12 text-[#f0a838] border border-[#b87d32]/50 mb-2">
-            <span>⚔️</span> Saga Preparation
-          </span>
-          <h1 class="font-rune text-2xl sm:text-3xl font-extrabold text-slate-100 tracking-wide">Forge Your Training Saga</h1>
-          <p class="text-sm text-slate-400 mt-1">Select your trial distance, set your campaign timeline or target race date, and choose the days you run.</p>
-        </div>
+    <!-- KPI Stats -->
+    <section class="stats-row">
+      <div class="stat-box">
+        <div class="stat-label">Saga Progress</div>
+        <div class="stat-val" id="stat-progress">0%</div>
+        <div class="stat-sub" id="stat-runs-count">0 / 0 runs forged</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Distance Logged</div>
+        <div class="stat-val" id="stat-distance">0.0 km</div>
+        <div class="stat-sub" id="stat-total-planned">of 0.0 km planned</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Active Streak</div>
+        <div class="stat-val" id="stat-streak">0</div>
+        <div class="stat-sub">consecutive scheduled runs</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Runes Awakened</div>
+        <div class="stat-val" id="stat-runes">0 / 24</div>
+        <div class="stat-sub" id="stat-race-countdown">Keep pressing forward</div>
+      </div>
+    </section>
 
-        <div class="runic-divider">ᚠ ᚢ ᚦ ᚨ ᚱ</div>
+    <!-- Navigation Tabs -->
+    <nav class="nav-tabs">
+      <button type="button" class="nav-tab active" data-tab="view-saga">⚔️ Training Saga</button>
+      <button type="button" class="nav-tab" data-tab="view-pbs">🏆 Hall of Records (PBs)</button>
+      <button type="button" class="nav-tab" data-tab="view-runes">ᛟ 24 Runes</button>
+      <button type="button" class="nav-tab" data-tab="view-pace">🧭 Navigator's Pace</button>
+    </nav>
 
-        <!-- STEP 1: GOAL DISTANCE & WARRIOR RANK -->
-        <div class="space-y-4">
-          <div>
-            <label class="block font-rune text-xs font-bold uppercase tracking-wider text-[#f0a838] mb-3">1. Goal Distance & Experience Rank</label>
-            <div id="setupDistanceGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <!-- Rendered by JS -->
-            </div>
-          </div>
+    <!-- TAB 1: TRAINING SAGA -->
+    <section id="view-saga" class="tab-panel">
+      <div class="week-strip" id="week-strip"></div>
 
-          <div>
-            <label for="setupExperienceSelect" class="block text-xs font-semibold text-slate-400 mb-1.5">Warrior Rank (Experience Level)</label>
-            <select id="setupExperienceSelect" class="w-full bg-basalt-950 border border-[#382e24] focus:border-[#f0a838] rounded-xl px-4 py-3 text-sm font-medium text-slate-100 outline-none">
-              <option value="beginner">Beginner (Shield-Bearer) — Building Stamina & Steady Stride</option>
-              <option value="intermediate">Intermediate (Raider) — Consistent Runner Seeking Structure</option>
-              <option value="advanced">Advanced (Jarl) — High Volume & Peak Speedwork</option>
-            </select>
-          </div>
-        </div>
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.85rem;">
+        <div>
+          <h2 id="active-week-heading" style="color: var(--gold-bright); font-size: 1.25rem;">Week 1 — Base Shield</h2>
+          <p id="active-week-meta" style="font-size: 0.83rem; color: var(--text-ash);">Weekly Volume: 0 km</p>
+        </div>
+      </div>
 
-        <!-- STEP 2: TIMELINE & RACE DATE CALCULATOR -->
+      <div class="workout-list" id="workout-list"></div>
+    </section>
+
+    <!-- TAB 2: HALL OF RECORDS (PBs) -->
+    <section id="view-pbs" class="tab-panel hidden">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.65rem; margin-bottom: 1rem;">
+        <div>
+          <h2 style="color: var(--gold-bright); font-size: 1.25rem;">Hall of Records</h2>
+          <p style="font-size: 0.84rem; color: var(--text-ash);">Your fastest verified times across core distances and custom quests.</p>
+        </div>
+        <button type="button" id="btn-add-custom-pb" class="btn btn-gold btn-sm">+ Log Custom PB</button>
+      </div>
+
+      <div class="pb-grid" id="pb-grid"></div>
+    </section>
+
+    <!-- TAB 3: 24 RUNES -->
+    <section id="view-runes" class="tab-panel hidden">
+      <div style="margin-bottom: 0.85rem;">
+        <h2 style="color: var(--gold-bright); font-size: 1.25rem;">The 24-Rune Sanctum</h2>
+        <p style="font-size: 0.84rem; color: var(--text-ash);">Awaken Elder Futhark runes through consistency, distance, workout mastery, and saga milestones.</p>
+      </div>
+
+      <div class="rune-filters" id="rune-filters">
+        <button type="button" class="freq-pill active" data-cat="all">All (24)</button>
+        <button type="button" class="freq-pill" data-cat="consistency">Consistency (6)</button>
+        <button type="button" class="freq-pill" data-cat="distance">Distance (6)</button>
+        <button type="button" class="freq-pill" data-cat="mastery">Mastery (6)</button>
+        <button type="button" class="freq-pill" data-cat="milestones">Milestones (6)</button>
+      </div>
+
+      <div class="rune-grid" id="rune-grid"></div>
+    </section>
+
+    <!-- TAB 4: NAVIGATOR'S PACE TABLE -->
+    <section id="view-pace" class="tab-panel hidden">
+      <div class="pace-grid">
+        <div class="saga-card">
+          <h3 style="color: var(--gold-bright); margin-bottom: 0.75rem;">Pace & Splits Calculator</h3>
+          <div style="margin-bottom: 0.75rem;">
+            <label class="field-label" for="pace-dist-select">Reference Distance</label>
+            <select id="pace-dist-select">
+              <option value="1">1K (1.0 km)</option>
+              <option value="5" selected>5K (5.0 km)</option>
+              <option value="10">10K (10.0 km)</option>
+              <option value="21.0975">Half Marathon (21.1 km)</option>
+              <option value="42.195">Marathon (42.2 km)</option>
+            </select>
+          </div>
+
+          <label class="field-label">Goal / Recent Finish Time (H : M : S)</label>
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.45rem; margin-bottom: 0.9rem;">
+            <input type="number" id="pace-h" min="0" max="12" value="0" placeholder="HH" />
+            <input type="number" id="pace-m" min="0" max="59" value="25" placeholder="MM" />
+            <input type="number" id="pace-s" min="0" max="59" value="0" placeholder="SS" />
+          </div>
+
+          <button type="button" id="btn-calc-pace" class="btn btn-gold" style="width: 100%;">Calculate Training Paces</button>
+        </div>
+
+        <div class="saga-card">
+          <h3 style="color: var(--gold-bright); margin-bottom: 0.65rem;">Recommended Training Zones</h3>
+          <table class="saga-table">
+            <thead>
+              <tr>
+                <th>Workout Type</th>
+                <th>Target Pace</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody id="pace-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compact Footer -->
+    <footer class="app-footer">
+      <div>ᚱᚢᚾᚱᚢᚾᛖ • RunRune Training Forge</div>
+      <div style="display: flex; gap: 0.5rem;">
+        <button type="button" id="btn-print-plan" class="btn btn-sm" title="Print Plan">🖨 Print</button>
+        <button type="button" id="btn-open-backup" class="btn btn-sm" title="Backup & Restore Data">💾 Backup & Data</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =========================================================
+       MODALS (NOTES, PB ENTRY, BACKUP)
+       ========================================================= -->
+  <!-- Note Modal -->
+  <div id="modal-note" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 style="color: var(--gold-bright);">Saga Run Notes</h3>
+        <button type="button" class="btn btn-sm" data-close-modal="modal-note">✕</button>
+      </div>
+      <p id="note-modal-sub" style="font-size: 0.82rem; color: var(--text-ash); margin-bottom: 0.65rem;"></p>
+      <textarea id="note-modal-text" rows="4" placeholder="How did the legs feel? Weather, effort, splits..."></textarea>
+      <div style="display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 0.85rem;">
+        <button type="button" class="btn btn-sm" data-close-modal="modal-note">Cancel</button>
+        <button type="button" id="btn-save-note" class="btn btn-gold btn-sm">Save Note</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PB Modal -->
+  <div id="modal-pb" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="pb-modal-title" style="color: var(--gold-bright);">Log Personal Best</h3>
+        <button type="button" class="btn btn-sm" data-close-modal="modal-pb">✕</button>
+      </div>
+
+      <div id="pb-custom-fields" class="hidden" style="margin-bottom: 0.75rem;">
+        <label class="field-label" for="pb-custom-name">Event / Distance Name</label>
+        <input type="text" id="pb-custom-name" placeholder="e.g. Parkrun 5K or 15K Trail" style="margin-bottom: 0.6rem;" />
+        <label class="field-label" for="pb-custom-km">Distance (in KM)</label>
+        <input type="number" id="pb-custom-km" step="0.01" min="0.1" placeholder="e.g. 5.0" />
+      </div>
+
+      <label class="field-label">Finish Time (Hours : Minutes : Seconds)</label>
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.45rem; margin-bottom: 0.75rem;">
+        <input type="number" id="pb-h" min="0" max="24" value="0" placeholder="HH" />
+        <input type="number" id="pb-m" min="0" max="59" value="24" placeholder="MM" />
+        <input type="number" id="pb-s" min="0" max="59" value="30" placeholder="SS" />
+      </div>
+
+      <div style="margin-bottom: 0.75rem;">
+        <label class="field-label" for="pb-date">Date Achieved</label>
+        <input type="date" id="pb-date" />
+      </div>
+
+      <div style="margin-bottom: 0.85rem;">
+        <label class="field-label" for="pb-notes">Notes (Optional)</label>
+        <input type="text" id="pb-notes" placeholder="Course, race name, conditions..." />
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; gap: 0.5rem;">
+        <button type="button" class="btn btn-sm" data-close-modal="modal-pb">Cancel</button>
+        <button type="button" id="btn-save-pb" class="btn btn-gold btn-sm">Inscribe Record</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Backup Modal -->
+  <div id="modal-backup" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 style="color: var(--gold-bright);">Backup & Saga Data</h3>
+        <button type="button" class="btn btn-sm" data-close-modal="modal-backup">✕</button>
+      </div>
+      <p style="font-size: 0.84rem; color: var(--text-ash); margin-bottom: 1rem;">
+        Export your training plan, completed runs, notes, and Hall of Records to a JSON file, or restore a previous backup.
+      </p>
+      <div style="display: flex; flex-direction: column; gap: 0.65rem;">
+        <button type="button" id="btn-export-json" class="btn btn-gold">⬇ Export Plan Backup (.json)</button>
+        <label class="btn" style="cursor: pointer;">
+          ⬆ Import Backup (.json)
+          <input type="file" id="input-import-json" accept=".json" class="hidden" />
+        </label>
+      </div>
+      <p id="backup-status" style="font-size: 0.8rem; color: var(--emerald-rune); margin-top: 0.75rem;"></p>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-stack" class="toast-stack"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "runrune_saga_v3";
+
+      const DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+      const FULL_DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+      const DIST_CONFIG = {
+        "5k": { label: "5K", km: 5, recWeeks: 8, baseStart: 3.0, peakLong: 6.5 },
+        "10k": { label: "10K", km: 10, recWeeks: 10, baseStart: 4.5, peakLong: 12.0 },
+        "half": { label: "Half Marathon", km: 21.0975, recWeeks: 12, baseStart: 6.5, peakLong: 19.5 },
+        "marathon": { label: "Marathon", km: 42.195, recWeeks: 16, baseStart: 10.0, peakLong: 34.0 }
+      };
+
+      const LEVEL_MULT = {
+        beginner: 0.85,
+        intermediate: 1.0,
+        advanced: 1.22
+      };
+
+      const CORE_PBS = [
+        { id: "1k", label: "1K Sprint", km: 1 },
+        { id: "5k", label: "5K Raid", km: 5 },
+        { id: "10k", label: "10K Shield Wall", km: 10 },
+        { id: "half", label: "Half Marathon", km: 21.0975 },
+        { id: "marathon", label: "Marathon Saga", km: 42.195 }
+      ];
+
+      /* 24 Elder Futhark Runes */
+      const RUNES_DEF = [
+        // Consistency (6)
+        { id: "r1", glyph: "ᚠ", name: "Fehu — First Spark", cat: "consistency", rarity: "Common", desc: "Complete your very first scheduled run.", target: 1, metric: "runs" },
+        { id: "r2", glyph: "ᚢ", name: "Uruz — Steady Stride", cat: "consistency", rarity: "Common", desc: "Complete 5 scheduled runs.", target: 5, metric: "runs" },
+        { id: "r3", glyph: "ᚦ", name: "Thurisaz — Iron Habit", cat: "consistency", rarity: "Rare", desc: "Complete 10 scheduled runs.", target: 10, metric: "runs" },
+        { id: "r4", glyph: "ᚨ", name: "Ansuz — Unbroken Oath", cat: "consistency", rarity: "Rare", desc: "Complete 15 scheduled runs.", target: 15, metric: "runs" },
+        { id: "r5", glyph: "ᚱ", name: "Raidho — Quarter Century", cat: "consistency", rarity: "Epic", desc: "Complete 25 scheduled runs.", target: 25, metric: "runs" },
+        { id: "r6", glyph: "ᚲ", name: "Kenaz — Relentless Flame", cat: "consistency", rarity: "Mythic", desc: "Complete 50 scheduled runs.", target: 50, metric: "runs" },
+        // Distance (6)
+        { id: "r7", glyph: "ᚷ", name: "Gebo — Trailblazer", cat: "distance", rarity: "Common", desc: "Log 10 km of total training distance.", target: 10, metric: "km" },
+        { id: "r8", glyph: "ᚹ", name: "Wunjo — Horizon Seeker", cat: "distance", rarity: "Common", desc: "Log 25 km of total training distance.", target: 25, metric: "km" },
+        { id: "r9", glyph: "ᚺ", name: "Hagalaz — Half-Century", cat: "distance", rarity: "Rare", desc: "Log 50 km of total training distance.", target: 50, metric: "km" },
+        { id: "r10", glyph: "ᚾ", name: "Nauthiz — Century Strider", cat: "distance", rarity: "Rare", desc: "Log 100 km of total training distance.", target: 100, metric: "km" },
+        { id: "r11", glyph: "ᛁ", name: "Isa — Fjord Voyager", cat: "distance", rarity: "Epic", desc: "Log 200 km of total training distance.", target: 200, metric: "km" },
+        { id: "r12", glyph: "ᛃ", name: "Jera — Midgard Odyssey", cat: "distance", rarity: "Mythic", desc: "Log 350 km of total training distance.", target: 350, metric: "km" },
+        // Mastery (6)
+        { id: "r13", glyph: "ᛇ", name: "Eihwaz — Long Haul", cat: "mastery", rarity: "Common", desc: "Finish your first Long Run.", target: 1, metric: "longRuns" },
+        { id: "r14", glyph: "ᛈ", name: "Perthro — Shieldbearer", cat: "mastery", rarity: "Rare", desc: "Finish 4 Long Runs.", target: 4, metric: "longRuns" },
+        { id: "r15", glyph: "ᛉ", name: "Algiz — Endurance Titan", cat: "mastery", rarity: "Epic", desc: "Finish 8 Long Runs.", target: 8, metric: "longRuns" },
+        { id: "r16", glyph: "ᛊ", name: "Sowilo — Tempo Forged", cat: "mastery", rarity: "Common", desc: "Complete your first Speed or Tempo session.", target: 1, metric: "speedRuns" },
+        { id: "r17", glyph: "ᛏ", name: "Tiwaz — Storm Blade", cat: "mastery", rarity: "Rare", desc: "Complete 5 Speed or Tempo sessions.", target: 5, metric: "speedRuns" },
+        { id: "r18", glyph: "ᛒ", name: "Berkano — Skald's Ledger", cat: "mastery", rarity: "Rare", desc: "Record post-run notes on 5 workouts.", target: 5, metric: "notesCount" },
+        // Milestones (6)
+        { id: "r19", glyph: "ᛖ", name: "Ehwaz — Clean Sweep", cat: "milestones", rarity: "Common", desc: "Complete 100% of runs in any training week.", target: 1, metric: "fullWeeks" },
+        { id: "r20", glyph: "ᛗ", name: "Mannaz — Triple Crown", cat: "milestones", rarity: "Rare", desc: "Complete 3 full training weeks.", target: 3, metric: "fullWeeks" },
+        { id: "r21", glyph: "ᛚ", name: "Laguz — Twin Flame", cat: "milestones", rarity: "Rare", desc: "Build an active streak of 6 consecutive runs.", target: 6, metric: "streak" },
+        { id: "r22", glyph: "ᛜ", name: "Ingwaz — Halfway Summit", cat: "milestones", rarity: "Epic", desc: "Reach 50% completion of your training plan.", target: 50, metric: "pct" },
+        { id: "r23", glyph: "ᛞ", name: "Dagaz — Taper Ready", cat: "milestones", rarity: "Epic", desc: "Reach 75% completion of your training plan.", target: 75, metric: "pct" },
+        { id: "r24", glyph: "ᛟ", name: "Othala — Valhalla Legend", cat: "milestones", rarity: "Mythic", desc: "Complete 100% of your forged training saga.", target: 100, metric: "pct" }
+      ];
+
+      let state = {
+        plan: null,
+        unit: "km",
+        activeWeek: 1,
+        runeCategory: "all",
+        unlockedRunes: [],
+        pbs: {},
+        garmin: {
+          workerUrl: "",
+          appSecret: ""
+        }
+      };
+
+      let setupDraft = {
+        dist: "5k",
+        level: "intermediate",
+        mode: "weeks",
+        weeks: 10,
+        startDate: "",
+        raceDate: "",
+        days: [1, 3, 0],
+        longDay: 0
+      };
+
+      let activeNoteWorkoutId = null;
+      let activePbTarget = null;
+
+      /* ---------------- UTILITIES ---------------- */
+      function toISODate(dateObj) {
+        const y = dateObj.getFullYear();
+        const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+        const d = String(dateObj.getDate()).padStart(2, "0");
+        return `${y}-${m}-${d}`;
+      }
+
+      function parseISODate(iso) {
+        const [y, m, d] = iso.split("-").map(Number);
+        return new Date(y, m - 1, d);
+      }
+
+      function formatDisplayDate(iso) {
+        if (!iso) return "";
+        const d = parseISODate(iso);
+        return d.toLocaleDateString(undefined, { month: "short", day: "numeric" });
+      }
+
+      function formatDist(km) {
+        if (state.unit === "mi") {
+          return `${(km * 0.621371).toFixed(1)} mi`;
+        }
+        return `${km.toFixed(1)} km`;
+      }
+
+      function formatSecondsToHMS(totalSec) {
+        const h = Math.floor(totalSec / 3600);
+        const m = Math.floor((totalSec % 3600) / 60);
+        const s = Math.round(totalSec % 60);
+        if (h > 0) {
+          return `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+        }
+        return `${m}:${String(s).padStart(2, "0")}`;
+      }
+
+      function formatPace(secPerKm) {
+        const unitSec = state.unit === "mi" ? secPerKm * 1.60934 : secPerKm;
+        const m = Math.floor(unitSec / 60);
+        const s = Math.round(unitSec % 60);
+        return `${m}:${String(s).padStart(2, "0")} /${state.unit}`;
+      }
+
+      function showToast(htmlMsg) {
+        const stack = document.getElementById("toast-stack");
+        const el = document.createElement("div");
+        el.className = "toast";
+        el.innerHTML = htmlMsg;
+        stack.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = "0";
+          el.style.transition = "opacity 0.3s ease";
+          setTimeout(() => el.remove(), 320);
+        }, 4200);
+      }
+
+      function saveState() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            state = Object.assign(state, parsed);
+          }
+        } catch (e) {
+          console.warn("Could not parse saved state:", e);
+        }
+      }
+
+      /* ---------------- SETUP WIZARD LOGIC ---------------- */
+      function initSetupDefaults() {
+        const today = new Date();
+        const nextMon = new Date(today);
+        const dayOfWeek = today.getDay();
+        const addDays = dayOfWeek === 1 ? 0 : (8 - dayOfWeek) % 7;
+        nextMon.setDate(today.getDate() + addDays);
+
+        const defaultRace = new Date(nextMon);
+        defaultRace.setDate(nextMon.getDate() + 70);
+
+        document.getElementById("setup-start-date-manual").value = toISODate(nextMon);
+        document.getElementById("setup-race-start").value = toISODate(nextMon);
+        document.getElementById("setup-race-date").value = toISODate(defaultRace);
+
+        if (state.garmin) {
+          document.getElementById("garmin-worker-url").value = state.garmin.workerUrl || "";
+          document.getElementById("garmin-app-secret").value = state.garmin.appSecret || "";
+        }
+
+        syncDayCheckboxesUI();
+        updateRaceRecommendation();
+      }
+
+      function syncDayCheckboxesUI() {
+        const checkboxes = Array.from(document.querySelectorAll("#days-checkboxes input[type='checkbox']"));
+        const selected = [];
+        checkboxes.forEach((cb) => {
+          const parent = cb.closest(".day-check");
+          if (cb.checked) {
+            parent.classList.add("checked");
+            selected.push(Number(cb.value));
+          } else {
+            parent.classList.remove("checked");
+          }
+        });
+
+        setupDraft.days = selected;
+        document.getElementById("freq-display").textContent = `${selected.length} Days`;
+
+        document.querySelectorAll("#freq-pills .freq-pill").forEach((pill) => {
+          pill.classList.toggle("active", Number(pill.dataset.freq) === selected.length);
+        });
+
+        const longSelect = document.getElementById("setup-long-day");
+        const prevVal = Number(longSelect.value);
+        longSelect.innerHTML = "";
+        selected.forEach((d) => {
+          const opt = document.createElement("option");
+          opt.value = String(d);
+          opt.textContent = FULL_DAYS[d];
+          longSelect.appendChild(opt);
+        });
+
+        if (selected.includes(prevVal)) {
+          longSelect.value = String(prevVal);
+        } else if (selected.includes(0)) {
+          longSelect.value = "0";
+        } else if (selected.length > 0) {
+          longSelect.value = String(selected[selected.length - 1]);
+        }
+        setupDraft.longDay = Number(longSelect.value);
+      }
+
+      function applyFrequencyPreset(count) {
+        const presets = {
+          2: [3, 0],
+          3: [1, 3, 0],
+          4: [1, 3, 5, 0],
+          5: [1, 2, 4, 6, 0],
+          6: [1, 2, 3, 4, 6, 0],
+          7: [1, 2, 3, 4, 5, 6, 0]
+        };
+        const chosen = presets[count] || [1, 3, 0];
+        document.querySelectorAll("#days-checkboxes input[type='checkbox']").forEach((cb) => {
+          cb.checked = chosen.includes(Number(cb.value));
+        });
+        syncDayCheckboxesUI();
+      }
+
+      function getRecommendedStartForRace() {
+        const raceIso = document.getElementById("setup-race-date").value;
+        if (!raceIso) return null;
+        const raceDate = parseISODate(raceIso);
+        const cfg = DIST_CONFIG[setupDraft.dist];
+        const level = document.getElementById("setup-level").value;
+        const extraWeeks = level === "beginner" ? 2 : 0;
+        const idealWeeks = cfg.recWeeks + extraWeeks;
+
+        const recStart = new Date(raceDate);
+        recStart.setDate(raceDate.getDate() - idealWeeks * 7);
+
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        if (recStart < today) {
+          return { date: today, weeks: Math.max(4, Math.round((raceDate - today) / (7 * 86400000))), clamped: true };
+        }
+        return { date: recStart, weeks: idealWeeks, clamped: false };
+      }
+
+      function updateRaceRecommendation() {
+        const rec = getRecommendedStartForRace();
+        const textEl = document.getElementById("race-recommend-text");
+        if (!rec) {
+          textEl.textContent = "Pick a future race date to compute your ideal start date.";
+          return;
+        }
+        const iso = toISODate(rec.date);
+        const startInput = document.getElementById("setup-race-start").value;
+        let activeWeeks = rec.weeks;
+        if (startInput) {
+          const diffDays = Math.round((parseISODate(document.getElementById("setup-race-date").value) - parseISODate(startInput)) / 86400000);
+          activeWeeks = Math.max(4, Math.min(24, Math.round(diffDays / 7)));
+        }
+
+        textEl.innerHTML = `
+          <strong>Recommended Start:</strong> ${formatDisplayDate(iso)} (${iso})<br/>
+          <span style="color: var(--text-ash);">Produces a <strong>${activeWeeks}-week</strong> build toward your ${DIST_CONFIG[setupDraft.dist].label}.</span>
+        `;
+      }
+
+      /* ---------------- PLAN GENERATOR ---------------- */
+      function buildTrainingPlan() {
+        const distKey = setupDraft.dist;
+        const cfg = DIST_CONFIG[distKey];
+        const level = document.getElementById("setup-level").value;
+        const mult = LEVEL_MULT[level] || 1.0;
+        const mode = setupDraft.mode;
+
+        let startIso = document.getElementById("setup-start-date-manual").value;
+        let raceIso = "";
+        let totalWeeks = Number(document.getElementById("setup-weeks").value);
+
+        if (mode === "race") {
+          raceIso = document.getElementById("setup-race-date").value;
+          startIso = document.getElementById("setup-race-start").value;
+          if (!raceIso || !startIso) {
+            showToast("Please select both a Start Date and Target Race Date.");
+            return null;
+          }
+          const diffDays = Math.round((parseISODate(raceIso) - parseISODate(startIso)) / 86400000);
+          if (diffDays < 21) {
+            showToast("Your race date must be at least 3 weeks after your start date.");
+            return null;
+          }
+          totalWeeks = Math.max(4, Math.min(24, Math.round(diffDays / 7)));
+        } else if (!startIso) {
+          startIso = toISODate(new Date());
+        }
+
+        const selectedDays = setupDraft.days.slice();
+        if (selectedDays.length < 2) {
+          showToast("Select at least 2 training days per week.");
+          return null;
+        }
+        const longDay = Number(document.getElementById("setup-long-day").value);
+
+        const startDate = parseISODate(startIso);
+        const workouts = [];
+        const weekMeta = [];
+
+        const startLong = cfg.baseStart * mult;
+        const peakLong = cfg.peakLong * mult;
+
+        for (let w = 1; w <= totalWeeks; w++) {
+          let phase = "Base Shield";
+          let phaseFactor = 1.0;
+
+          if (w === totalWeeks) {
+            phase = "Race Week";
+            phaseFactor = 0.55;
+          } else if (w === totalWeeks - 1 && totalWeeks >= 8) {
+            phase = "Taper";
+            phaseFactor = 0.72;
+          } else if (w % 4 === 0 && w < totalWeeks - 1) {
+            phase = "Recovery Cutback";
+            phaseFactor = 0.78;
+          } else if (w > Math.ceil(totalWeeks * 0.45)) {
+            phase = "Iron Build";
+          }
+
+          const buildProgress = totalWeeks > 2 ? Math.min(1, (w - 1) / (totalWeeks - 2)) : 1;
+          const rawLongKm = startLong + (peakLong - startLong) * buildProgress;
+          const weekLongKm = Math.max(2.5, Number((rawLongKm * phaseFactor).toFixed(1)));
+
+          // Map each selected weekday inside week w
+          const weekStart = new Date(startDate);
+          weekStart.setDate(startDate.getDate() + (w - 1) * 7);
+
+          const weekDates = [];
+          for (let offset = 0; offset < 7; offset++) {
+            const d = new Date(weekStart);
+            d.setDate(weekStart.getDate() + offset);
+            if (selectedDays.includes(d.getDay())) {
+              weekDates.push(d);
+            }
+          }
+
+          let weekPlannedKm = 0;
+
+          weekDates.forEach((dateObj, idx) => {
+            const dow = dateObj.getDay();
+            const isRaceDay = w === totalWeeks && idx === weekDates.length - 1;
+            const isLong = !isRaceDay && dow === longDay;
+            const isSpeed = !isRaceDay && !isLong && idx === 1 && selectedDays.length >= 3 && w < totalWeeks;
+
+            let title = "Easy Fjord Stride";
+            let type = "easy";
+            let km = Math.max(2.0, Number((weekLongKm * 0.52).toFixed(1)));
+            let desc = "Conversational aerobic effort. Keep breathing relaxed and steady.";
+
+            if (isRaceDay) {
+              title = `⚔️ ${cfg.label} Race Quest`;
+              type = "long";
+              km = Number(cfg.km.toFixed(1));
+              desc = "Race day! Start controlled, hold your shield wall in the middle miles, and empty the tank late.";
+            } else if (isLong) {
+              title = "Long Expedition Run";
+              type = "long";
+              km = weekLongKm;
+              desc = "Steady endurance builder. Practice race-day hydration and even pacing.";
+            } else if (isSpeed) {
+              title = w % 2 === 0 ? "Viking Tempo Surge" : "Valkyrie Intervals";
+              type = "speed";
+              km = Math.max(3.0, Number((weekLongKm * 0.6).toFixed(1)));
+              desc = w % 2 === 0
+                ? "10 min warm-up, sustained brisk tempo effort in the middle, 10 min cool-down."
+                : "Warm-up + 5x 2 min strong surges with 90s easy jog recovery + cool-down.";
+            }
+
+            weekPlannedKm += km;
+            workouts.push({
+              id: `w${w}_d${idx}`,
+              week: w,
+              date: toISODate(dateObj),
+              dayName: DAY_NAMES[dow],
+              title,
+              type,
+              km,
+              desc,
+              completed: false,
+              note: ""
+            });
+          });
+
+          weekMeta.push({
+            week: w,
+            phase,
+            plannedKm: Number(weekPlannedKm.toFixed(1))
+          });
+        }
+
+        return {
+          distKey,
+          distLabel: cfg.label,
+          level,
+          totalWeeks,
+          startDate: startIso,
+          raceDate: raceIso,
+          days: selectedDays,
+          longDay,
+          weekMeta,
+          workouts
+        };
+      }
+
+      /* ---------------- METRICS & RUNE EVALUATION ---------------- */
+      function computeMetrics() {
+        const plan = state.plan;
+        if (!plan) return { runs: 0, totalRuns: 0, km: 0, totalKm: 0, pct: 0, streak: 0, longRuns: 0, speedRuns: 0, notesCount: 0, fullWeeks: 0 };
+
+        const workouts = plan.workouts;
+        const completed = workouts.filter((w) => w.completed);
+        const km = completed.reduce((acc, w) => acc + w.km, 0);
+        const totalKm = workouts.reduce((acc, w) => acc + w.km, 0);
+        const pct = workouts.length ? Math.round((completed.length / workouts.length) * 100) : 0;
+
+        // Current streak from latest completed backward
+        let streak = 0;
+        for (let i = workouts.length - 1; i >= 0; i--) {
+          if (workouts[i].completed) {
+            streak++;
+          } else if (streak > 0) {
+            break;
+          }
+        }
+
+        const longRuns = completed.filter((w) => w.type === "long").length;
+        const speedRuns = completed.filter((w) => w.type === "speed").length;
+        const notesCount = workouts.filter((w) => w.note && w.note.trim().length > 0).length;
+
+        let fullWeeks = 0;
+        for (let w = 1; w <= plan.totalWeeks; w++) {
+          const wRuns = workouts.filter((item) => item.week === w);
+          if (wRuns.length > 0 && wRuns.every((item) => item.completed)) {
+            fullWeeks++;
+          }
+        }
+
+        return {
+          runs: completed.length,
+          totalRuns: workouts.length,
+          km: Number(km.toFixed(1)),
+          totalKm: Number(totalKm.toFixed(1)),
+          pct,
+          streak,
+          longRuns,
+          speedRuns,
+          notesCount,
+          fullWeeks
+        };
+      }
+
+      function evaluateRunes(silent) {
+        const m = computeMetrics();
+        const newlyUnlocked = [];
+
+        RUNES_DEF.forEach((rune) => {
+          const val = m[rune.metric] || 0;
+          if (val >= rune.target && !state.unlockedRunes.includes(rune.id)) {
+            state.unlockedRunes.push(rune.id);
+            newlyUnlocked.push(rune);
+          }
+        });
+
+        if (!silent && newlyUnlocked.length > 0) {
+          newlyUnlocked.forEach((r) => {
+            showToast(`<strong>${r.glyph} Rune Awakened!</strong><br/>${r.name} (${r.rarity})`);
+          });
+        }
+      }
+
+      /* ---------------- RENDER DASHBOARD ---------------- */
+      function renderDashboard() {
+        const plan = state.plan;
+        if (!plan) {
+          document.getElementById("page-setup").classList.remove("hidden");
+          document.getElementById("page-app").classList.add("hidden");
+          return;
+        }
+
+        document.getElementById("page-setup").classList.add("hidden");
+        document.getElementById("page-app").classList.remove("hidden");
+
+        document.getElementById("unit-km").classList.toggle("active", state.unit === "km");
+        document.getElementById("unit-mi").classList.toggle("active", state.unit === "mi");
+
+        document.getElementById("header-plan-summary").textContent =
+          `${plan.distLabel} • ${plan.totalWeeks}-Week Saga • ${plan.days.length} runs/wk`;
+
+        const m = computeMetrics();
+        document.getElementById("stat-progress").textContent = `${m.pct}%`;
+        document.getElementById("stat-runs-count").textContent = `${m.runs} / ${m.totalRuns} runs forged`;
+        document.getElementById("stat-distance").textContent = formatDist(m.km);
+        document.getElementById("stat-total-planned").textContent = `of ${formatDist(m.totalKm)} planned`;
+        document.getElementById("stat-streak").textContent = String(m.streak);
+        document.getElementById("stat-runes").textContent = `${state.unlockedRunes.length} / 24`;
+
+        if (plan.raceDate) {
+          const daysLeft = Math.ceil((parseISODate(plan.raceDate) - new Date()) / 86400000);
+          document.getElementById("stat-race-countdown").textContent =
+            daysLeft > 0 ? `${daysLeft} days until race` : "Race day arrived!";
+        } else {
+          document.getElementById("stat-race-countdown").textContent = `${plan.totalWeeks}-week build`;
+        }
+
+        renderWeekStrip();
+        renderActiveWeekWorkouts();
+        renderPBs();
+        renderRunes(m);
+      }
+
+      function renderWeekStrip() {
+        const plan = state.plan;
+        const strip = document.getElementById("week-strip");
+        strip.innerHTML = "";
+
+        plan.weekMeta.forEach((wm) => {
+          const wRuns = plan.workouts.filter((w) => w.week === wm.week);
+          const allDone = wRuns.length > 0 && wRuns.every((w) => w.completed);
+          const pill = document.createElement("button");
+          pill.type = "button";
+          pill.className = `week-pill ${state.activeWeek === wm.week ? "active" : ""} ${allDone ? "completed" : ""}`;
+          pill.innerHTML = `
+            <div class="wp-num">Wk ${wm.week} ${allDone ? "✓" : ""}</div>
+            <div class="wp-phase">${wm.phase.split(" ")[0]}</div>
+          `;
+          pill.addEventListener("click", () => {
+            state.activeWeek = wm.week;
+            saveState();
+            renderWeekStrip();
+            renderActiveWeekWorkouts();
+          });
+          strip.appendChild(pill);
+        });
+      }
+
+      function renderActiveWeekWorkouts() {
+        const plan = state.plan;
+        const wm = plan.weekMeta.find((item) => item.week === state.activeWeek) || plan.weekMeta[0];
+        state.activeWeek = wm.week;
+
+        document.getElementById("active-week-heading").textContent = `Week ${wm.week} — ${wm.phase}`;
+        document.getElementById("active-week-meta").textContent = `Planned Volume: ${formatDist(wm.plannedKm)}`;
+
+        const list = document.getElementById("workout-list");
+        list.innerHTML = "";
+
+        const wRuns = plan.workouts.filter((w) => w.week === wm.week);
+        wRuns.forEach((run) => {
+          const card = document.createElement("div");
+          card.className = `workout-card type-${run.type} ${run.completed ? "done" : ""}`;
+          card.innerHTML = `
+            <div>
+              <div class="wc-top">
+                <div>
+                  <div class="wc-day">${run.dayName} • ${formatDisplayDate(run.date)}</div>
+                  <div class="wc-title">${run.title}</div>
+                </div>
+                <span class="wc-badge">${formatDist(run.km)}</span>
+              </div>
+              <p class="wc-desc" style="margin-top: 0.45rem;">${run.desc}</p>
+              ${run.note ? `<div class="wc-note-preview" style="margin-top: 0.5rem;">📝 ${escapeHtml(run.note)}</div>` : ""}
+            </div>
+            <div class="wc-actions">
+              <label class="check-label">
+                <input type="checkbox" ${run.completed ? "checked" : ""} />
+                <span>${run.completed ? "Completed" : "Mark Complete"}</span>
+              </label>
+              <button type="button" class="btn btn-sm">${run.note ? "Edit Note" : "+ Note"}</button>
+            </div>
+          `;
+
+          const cb = card.querySelector("input[type='checkbox']");
+          cb.addEventListener("change", () => {
+            run.completed = cb.checked;
+            evaluateRunes(false);
+            saveState();
+            renderDashboard();
+          });
+
+          const noteBtn = card.querySelector("button");
+          noteBtn.addEventListener("click", () => {
+            activeNoteWorkoutId = run.id;
+            document.getElementById("note-modal-sub").textContent = `${run.dayName}, ${formatDisplayDate(run.date)} — ${run.title} (${formatDist(run.km)})`;
+            document.getElementById("note-modal-text").value = run.note || "";
+            document.getElementById("modal-note").classList.remove("hidden");
+          });
+
+          list.appendChild(card);
+        });
+      }
+
+      function escapeHtml(str) {
+        return str.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      }
+
+      /* ---------------- HALL OF RECORDS (PBs) ---------------- */
+      function renderPBs() {
+        const grid = document.getElementById("pb-grid");
+        grid.innerHTML = "";
+
+        const allEntries = [...CORE_PBS];
+        Object.keys(state.pbs).forEach((key) => {
+          if (!CORE_PBS.some((c) => c.id === key)) {
+            allEntries.push({ id: key, label: state.pbs[key].label || key, km: state.pbs[key].km || 5, isCustom: true });
+          }
+        });
+
+        allEntries.forEach((entry) => {
+          const rec = state.pbs[entry.id];
+          const card = document.createElement("div");
+          card.className = "pb-card";
+          if (rec && rec.seconds > 0) {
+            const paceStr = formatPace(rec.seconds / entry.km);
+            card.innerHTML = `
+              <div>
+                <div class="pb-dist">${escapeHtml(entry.label)}</div>
+                <div class="pb-time">${formatSecondsToHMS(rec.seconds)}</div>
+                <div class="pb-meta">Avg Pace: <strong>${paceStr}</strong> • ${rec.date ? formatDisplayDate(rec.date) : "Recorded"}</div>
+                ${rec.notes ? `<div class="pb-meta" style="margin-top: 0.25rem;">“${escapeHtml(rec.notes)}”</div>` : ""}
+              </div>
+              <button type="button" class="btn btn-sm">Update Record</button>
+            `;
+          } else {
+            card.innerHTML = `
+              <div>
+                <div class="pb-dist">${escapeHtml(entry.label)}</div>
+                <div class="pb-time" style="color: var(--text-muted);">--:--</div>
+                <div class="pb-meta">No record inscribed yet</div>
+              </div>
+              <button type="button" class="btn btn-ice btn-sm">Log PB</button>
+            `;
+          }
+
+          card.querySelector("button").addEventListener("click", () => {
+            openPbModal(entry.id, entry.label, entry.km, false);
+          });
+          grid.appendChild(card);
+        });
+      }
+
+      function openPbModal(id, label, km, isCustom) {
+        activePbTarget = { id, label, km, isCustom };
+        document.getElementById("pb-modal-title").textContent = isCustom ? "Log Custom Personal Best" : `Log ${label} Record`;
+        document.getElementById("pb-custom-fields").classList.toggle("hidden", !isCustom);
+
+        const existing = state.pbs[id];
+        if (existing && existing.seconds) {
+          document.getElementById("pb-h").value = Math.floor(existing.seconds / 3600);
+          document.getElementById("pb-m").value = Math.floor((existing.seconds % 3600) / 60);
+          document.getElementById("pb-s").value = existing.seconds % 60;
+          document.getElementById("pb-date").value = existing.date || toISODate(new Date());
+          document.getElementById("pb-notes").value = existing.notes || "";
+        } else {
+          document.getElementById("pb-h").value = 0;
+          document.getElementById("pb-m").value = 25;
+          document.getElementById("pb-s").value = 0;
+          document.getElementById("pb-date").value = toISODate(new Date());
+          document.getElementById("pb-notes").value = "";
+        }
+        document.getElementById("modal-pb").classList.remove("hidden");
+      }
+
+      /* ---------------- 24-RUNE SANCTUM ---------------- */
+      function renderRunes(metrics) {
+        const grid = document.getElementById("rune-grid");
+        grid.innerHTML = "";
+
+        const filtered = state.runeCategory === "all"
+          ? RUNES_DEF
+          : RUNES_DEF.filter((r) => r.cat === state.runeCategory);
+
+        filtered.forEach((rune) => {
+          const unlocked = state.unlockedRunes.includes(rune.id);
+          const currentVal = Math.min(rune.target, metrics[rune.metric] || 0);
+          const pct = Math.min(100, Math.round((currentVal / rune.target) * 100));
+
+          const card = document.createElement("div");
+          card.className = `rune-card ${unlocked ? "unlocked" : ""}`;
+          card.innerHTML = `
+            <div class="rune-head">
+              <div class="rune-glyph">${rune.glyph}</div>
+              <span class="rarity-tag rarity-${rune.rarity}">${rune.rarity}</span>
+            </div>
+            <div style="font-family: 'Cinzel', serif; font-weight: 700; color: ${unlocked ? "var(--gold-bright)" : "var(--text-parchment)"};">
+              ${rune.name}
+            </div>
+            <p style="font-size: 0.81rem; color: var(--text-ash);">${rune.desc}</p>
+            <div style="margin-top: auto;">
+              <div style="display: flex; justify-content: space-between; font-size: 0.74rem; color: var(--text-muted);">
+                <span>${unlocked ? "Awakened" : "Progress"}</span>
+                <span>${currentVal} / ${rune.target}</span>
+              </div>
+              <div class="rune-progress-bar">
+                <div class="rune-progress-fill" style="width: ${unlocked ? 100 : pct}%;"></div>
+              </div>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+      }
+
+      /* ---------------- PACE CALCULATOR ---------------- */
+      function renderPaceTable() {
+        const distKm = Number(document.getElementById("pace-dist-select").value) || 5;
+        const h = Number(document.getElementById("pace-h").value) || 0;
+        const m = Number(document.getElementById("pace-m").value) || 0;
+        const s = Number(document.getElementById("pace-s").value) || 0;
+        const totalSec = h * 3600 + m * 60 + s;
+
+        if (totalSec <= 0) return;
+        const raceSecPerKm = totalSec / distKm;
+
+        const zones = [
+          { name: "Easy Fjord Stride", mult: 1.22, note: "Conversational base & recovery runs" },
+          { name: "Long Expedition Run", mult: 1.16, note: "Steady endurance & aerobic building" },
+          { name: "Marathon Quest Pace", mult: 1.08, note: "Controlled race-rhythm cruise" },
+          { name: "Viking Tempo Surge", mult: 1.02, note: "Comfortably hard threshold effort" },
+          { name: "Valkyrie Intervals", mult: 0.93, note: "Fast 2–4 min repeats with jog rest" }
+        ];
+
+        const tbody = document.getElementById("pace-table-body");
+        tbody.innerHTML = "";
+        zones.forEach((z) => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td><strong>${z.name}</strong></td>
+            <td style="color: var(--gold-bright); font-weight: 700;">${formatPace(raceSecPerKm * z.mult)}</td>
+            <td style="color: var(--text-ash); font-size: 0.82rem;">${z.note}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      /* ---------------- GARMIN SYNC ---------------- */
+      function applySyncedActivities(activities) {
+        if (!state.plan) return 0;
+        let matchedCount = 0;
+
+        activities.forEach((act) => {
+          const startSec = act.startTimeInSeconds || act.summary?.startTimeInSeconds;
+          const distMeters = act.distanceInMeters || act.summary?.distanceInMeters || 0;
+          const durSec = act.durationInSeconds || act.summary?.durationInSeconds || 0;
+          const actType = (act.activityType || act.summary?.activityType || "RUNNING").toUpperCase();
+
+          if (!actType.includes("RUN") || distMeters < 500 || !startSec) return;
+
+          const actIso = toISODate(new Date(startSec * 1000));
+          const actKm = Number((distMeters / 1000).toFixed(2));
+          const paceStr = durSec > 0 ? formatPace(durSec / actKm) : "";
+
+          // Match scheduled workout on same date or within +/- 1 day
+          let match = state.plan.workouts.find((w) => !w.completed && w.date === actIso);
+          if (!match) {
+            const actDateObj = parseISODate(actIso);
+            match = state.plan.workouts.find((w) => {
+              if (w.completed) return false;
+              const diff = Math.abs((parseISODate(w.date) - actDateObj) / 86400000);
+              return diff <= 1;
+            });
+          }
+
+          if (match) {
+            match.completed = true;
+            const garminTag = `Synced from Garmin: ${formatDist(actKm)}${paceStr ? ` @ ${paceStr}` : ""}`;
+            match.note = match.note ? `${match.note} | ${garminTag}` : garminTag;
+            matchedCount++;
+          }
+        });
+
+        if (matchedCount > 0) {
+          evaluateRunes(false);
+          saveState();
+          renderDashboard();
+        }
+        return matchedCount;
+      }
+
+      async function handleSyncRuns() {
+        const url = (state.garmin.workerUrl || "").trim();
+        const secret = (state.garmin.appSecret || "").trim();
+
+        if (!url || !secret) {
+          showToast("Configure your Cloudflare Worker URL & passphrase in <strong>Edit Plan → Garmin Connect Bridge</strong> first.");
+          document.getElementById("page-setup").classList.remove("hidden");
+          document.getElementById("page-app").classList.add("hidden");
+          document.getElementById("setup-back-wrap").classList.remove("hidden");
+          return;
+        }
+
+        const btn = document.getElementById("btn-sync-runs");
+        btn.disabled = true;
+        btn.textContent = "⏳ Syncing...";
+
+        try {
+          const res = await fetch(`${url.replace(/\/$/, "")}?days=30`, {
+            method: "GET",
+            headers: {
+              "X-App-Secret": secret
+            }
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            throw new Error(data.error || `HTTP ${res.status}`);
+          }
+          const activities = Array.isArray(data.activities) ? data.activities : [];
+          const matched = applySyncedActivities(activities);
+          showToast(
+            matched > 0
+              ? `⌚ Synced ${activities.length} Garmin activities and checked off <strong>${matched}</strong> planned run(s)!`
+              : `⌚ Connected to Garmin (${activities.length} recent activities found, no uncompleted scheduled runs matched).`
+          );
+        } catch (err) {
+          showToast(`⚠️ Garmin sync failed: ${escapeHtml(err.message)}`);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "⌚ Sync Runs";
+        }
+      }
+
+      /* ---------------- EVENT LISTENERS ---------------- */
+      document.addEventListener("DOMContentLoaded", () => {
+        loadState();
+        initSetupDefaults();
+        renderPaceTable();
+
+        if (state.plan && Array.isArray(state.plan.workouts)) {
+          evaluateRunes(true);
+          renderDashboard();
+        }
+
+        // Distance tiles
+        document.querySelectorAll("#distance-choices .choice-tile").forEach((tile) => {
+          tile.addEventListener("click", () => {
+            document.querySelectorAll("#distance-choices .choice-tile").forEach((t) => t.classList.remove("active"));
+            tile.classList.add("active");
+            setupDraft.dist = tile.dataset.dist;
+            const rec = DIST_CONFIG[setupDraft.dist].recWeeks;
+            document.getElementById("setup-weeks").value = rec;
+            document.getElementById("weeks-display").textContent = `${rec} Weeks`;
+            updateRaceRecommendation();
+          });
+        });
+
+        // Timeline mode tabs
+        document.querySelectorAll(".mode-tab").forEach((tab) => {
+          tab.addEventListener("click", () => {
+            document.querySelectorAll(".mode-tab").forEach((t) => t.classList.remove("active"));
+            tab.classList.add("active");
+            setupDraft.mode = tab.dataset.mode;
+            document.getElementById("timeline-weeks-panel").classList.toggle("hidden", setupDraft.mode !== "weeks");
+            document.getElementById("timeline-race-panel").classList.toggle("hidden", setupDraft.mode !== "race");
+            updateRaceRecommendation();
+          });
+        });
+
+        // Weeks slider
+        document.getElementById("setup-weeks").addEventListener("input", (e) => {
+          const val = Number(e.target.value);
+          document.getElementById("weeks-display").textContent = `${val} Weeks`;
+          const rec = DIST_CONFIG[setupDraft.dist].recWeeks;
+          document.getElementById("weeks-hint").textContent =
+            val < rec ? "Accelerated build" : val > rec ? "Extended build" : "Recommended build";
+        });
+
+        // Race date inputs
+        ["setup-race-date", "setup-race-start", "setup-level"].forEach((id) => {
+          document.getElementById(id).addEventListener("change", updateRaceRecommendation);
+        });
+
+        document.getElementById("btn-apply-rec-start").addEventListener("click", () => {
+          const rec = getRecommendedStartForRace();
+          if (rec) {
+            document.getElementById("setup-race-start").value = toISODate(rec.date);
+            updateRaceRecommendation();
+            showToast("Applied recommended start date.");
+          }
+        });
+
+        // Frequency pills & Day checkboxes
+        document.querySelectorAll("#freq-pills .freq-pill").forEach((pill) => {
+          pill.addEventListener("click", () => {
+            applyFrequencyPreset(Number(pill.dataset.freq));
+          });
+        });
+
+        document.querySelectorAll("#days-checkboxes input[type='checkbox']").forEach((cb) => {
+          cb.addEventListener("change", () => {
+            const checkedCount = document.querySelectorAll("#days-checkboxes input[type='checkbox']:checked").length;
+            if (checkedCount < 2) {
+              cb.checked = true;
+              showToast("Select at least 2 running days per week.");
+            }
+            syncDayCheckboxesUI();
+          });
+        });
+
+        // Save Garmin settings in Setup Wizard
+        document.getElementById("btn-save-garmin").addEventListener("click", () => {
+          state.garmin.workerUrl = document.getElementById("garmin-worker-url").value.trim();
+          state.garmin.appSecret = document.getElementById("garmin-app-secret").value.trim();
+          saveState();
+          document.getElementById("garmin-setup-status").textContent = "✓ Saved locally";
+          showToast("Garmin Connect bridge settings saved.");
+        });
+
+        // Sample test sync
+        document.getElementById("btn-test-sample-sync").addEventListener("click", () => {
+          if (!state.plan) {
+            const built = buildTrainingPlan();
+            if (!built) return;
+            state.plan = built;
+            state.activeWeek = 1;
+          }
+          const firstOpen = state.plan.workouts.find((w) => !w.completed);
+          if (firstOpen) {
+            const count = applySyncedActivities([
+              {
+                startTimeInSeconds: Math.floor(parseISODate(firstOpen.date).getTime() / 1000) + 36000,
+                distanceInMeters: firstOpen.km * 1000,
+                durationInSeconds: Math.round(firstOpen.km * 330),
+                activityType: "RUNNING"
+              }
+            ]);
+            saveState();
+            renderDashboard();
+            showToast(`Sample sync matched ${count} workout!`);
+          }
+        });
+
+        // Forge Plan button
+        document.getElementById("btn-forge-plan").addEventListener("click", () => {
+          state.garmin.workerUrl = document.getElementById("garmin-worker-url").value.trim();
+          state.garmin.appSecret = document.getElementById("garmin-app-secret").value.trim();
+          const newPlan = buildTrainingPlan();
+          if (!newPlan) return;
+          state.plan = newPlan;
+          state.activeWeek = 1;
+          evaluateRunes(true);
+          saveState();
+          renderDashboard();
+          showToast(`⚔️ Forged your ${newPlan.totalWeeks}-week ${newPlan.distLabel} Saga!`);
+        });
+
+        // Edit Plan / Back to App
+        document.getElementById("btn-edit-setup").addEventListener("click", () => {
+          document.getElementById("setup-back-wrap").classList.remove("hidden");
+          document.getElementById("page-app").classList.add("hidden");
+          document.getElementById("page-setup").classList.remove("hidden");
+        });
+
+        document.getElementById("btn-back-to-app").addEventListener("click", () => {
+          document.getElementById("page-setup").classList.add("hidden");
+          document.getElementById("page-app").classList.remove("hidden");
+        });
+
+        // One-click Sync Runs button on main dashboard
+        document.getElementById("btn-sync-runs").addEventListener("click", handleSyncRuns);
+
+        // Unit toggle
+        document.getElementById("unit-km").addEventListener("click", () => {
+          state.unit = "km";
+          saveState();
+          renderDashboard();
+          renderPaceTable();
+        });
+
+        document.getElementById("unit-mi").addEventListener("click", () => {
+          state.unit = "mi";
+          saveState();
+          renderDashboard();
+          renderPaceTable();
+        });
+
+        // Dashboard Tabs
+        document.querySelectorAll(".nav-tab").forEach((tab) => {
+          tab.addEventListener("click", () => {
+            document.querySelectorAll(".nav-tab").forEach((t) => t.classList.remove("active"));
+            tab.classList.add("active");
+            const target = tab.dataset.tab;
+            document.querySelectorAll(".tab-panel").forEach((p) => p.classList.add("hidden"));
+            document.getElementById(target).classList.remove("hidden");
+          });
+        });
+
+        // Rune Category Filters
+        document.querySelectorAll("#rune-filters .freq-pill").forEach((pill) => {
+          pill.addEventListener("click", () => {
+            document.querySelectorAll("#rune-filters .freq-pill").forEach((p) => p.classList.remove("active"));
+            pill.classList.add("active");
+            state.runeCategory = pill.dataset.cat;
+            renderRunes(computeMetrics());
+          });
+        });
+
+        // Save Note
+        document.getElementById("btn-save-note").addEventListener("click", () => {
+          if (!state.plan || !activeNoteWorkoutId) return;
+          const run = state.plan.workouts.find((w) => w.id === activeNoteWorkoutId);
+          if (run) {
+            run.note = document.getElementById("note-modal-text").value.trim();
+            evaluateRunes(false);
+            saveState();
+            renderDashboard();
+          }
+          document.getElementById("modal-note").classList.add("hidden");
+        });
+
+        // PB Modal triggers
+        document.getElementById("btn-add-custom-pb").addEventListener("click", () => {
+          openPbModal(`custom_${Date.now()}`, "Custom Distance", 5, true);
+        });
+
+        document.getElementById("btn-save-pb").addEventListener("click", () => {
+          if (!activePbTarget) return;
+          const h = Number(document.getElementById("pb-h").value) || 0;
+          const m = Number(document.getElementById("pb-m").value) || 0;
+          const s = Number(document.getElementById("pb-s").value) || 0;
+          const totalSec = h * 3600 + m * 60 + s;
+          if (totalSec <= 0) {
+            showToast("Enter a valid finish time greater than 0 seconds.");
+            return;
+          }
+
+          let label = activePbTarget.label;
+          let km = activePbTarget.km;
+          if (activePbTarget.isCustom) {
+            label = document.getElementById("pb-custom-name").value.trim() || "Custom Quest";
+            km = Number(document.getElementById("pb-custom-km").value) || 5;
+          }
+
+          const prev = state.pbs[activePbTarget.id];
+          const isNewBest = !prev || totalSec < prev.seconds;
+
+          state.pbs[activePbTarget.id] = {
+            label,
+            km,
+            seconds: totalSec,
+            date: document.getElementById("pb-date").value || toISODate(new Date()),
+            notes: document.getElementById("pb-notes").value.trim()
+          };
+
+          saveState();
+          renderPBs();
+          document.getElementById("modal-pb").classList.add("hidden");
+          showToast(isNewBest ? `🏆 New Personal Best inscribed for ${label}!` : `Updated ${label} record.`);
+        });
+
+        // Pace calculator
+        document.getElementById("btn-calc-pace").addEventListener("click", renderPaceTable);
+
+        // Footer Print & Backup
+        document.getElementById("btn-print-plan").addEventListener("click", () => window.print());
+        document.getElementById("btn-open-backup").addEventListener("click", () => {
+          document.getElementById("backup-status").textContent = "";
+          document.getElementById("modal-backup").classList.remove("hidden");
+        });
+
+        document.getElementById("btn-export-json").addEventListener("click", () => {
+          const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `runrune-saga-backup-${toISODate(new Date())}.json`;
+          a.click();
+          URL.revokeObjectURL(url);
+          document.getElementById("backup-status").textContent = "✓ Backup downloaded.";
+        });
+
+        document.getElementById("input-import-json").addEventListener("change", (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            try {
+              const imported = JSON.parse(ev.target.result);
+              if (!imported || !imported.plan) {
+                throw new Error("Invalid RunRune backup file.");
+              }
+              state = Object.assign(state, imported);
+              saveState();
+              renderDashboard();
+              document.getElementById("backup-status").textContent = "✓ Saga restored successfully!";
+              showToast("Saga backup restored!");
+            } catch (err) {
+              document.getElementById("backup-status").textContent = `⚠️ ${err.message}`;
+            }
+          };
+          reader.readAsText(file);
+        });
+
+        // Generic modal close buttons
+        document.querySelectorAll("[data-close-modal]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            document.getElementById(btn.dataset.closeModal).classList.add("hidden");
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
