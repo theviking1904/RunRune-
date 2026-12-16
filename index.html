@@ -1,0 +1,367 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RunRune — Norse Running Saga, Hall of Records & Runes</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cinzel (Norse Headings), Plus Jakarta Sans (Body), JetBrains Mono (Timers/Paces/Runes) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            rune: ['Cinzel', 'serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            basalt: {
+              950: '#0d1115',
+              900: '#151b22',
+              850: '#182028',
+              800: '#1c242e',
+              700: '#25303d',
+            },
+            bronze: {
+              border: '#382e24',
+              forged: '#b87d32',
+            },
+            torch: {
+              gold: '#f0a838',
+              ice: '#5ce1e6',
+              emerald: '#34d399',
+              crimson: '#e05252',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Deep Charred Basalt & Torchlight Atmosphere */
+    body {
+      background-color: #0d1115;
+      background-image:
+        radial-gradient(circle at 50% -12%, rgba(240, 168, 56, 0.10), transparent 55%),
+        radial-gradient(circle at 88% 22%, rgba(92, 225, 230, 0.06), transparent 45%),
+        radial-gradient(circle at 12% 82%, rgba(184, 125, 50, 0.06), transparent 50%);
+    }
+
+    /* Custom Scrollbars */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #151b22; }
+    ::-webkit-scrollbar-thumb { background: #382e24; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #f0a838; }
+
+    /* Weathered Oak/Iron Panels with Forged Bronze Borders */
+    .norse-card {
+      background: linear-gradient(180deg, rgba(28, 36, 46, 0.94) 0%, rgba(21, 27, 34, 0.98) 100%);
+      border: 1px solid #382e24;
+      box-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(240, 168, 56, 0.08);
+    }
+
+    .norse-card-bronze {
+      background: linear-gradient(180deg, rgba(28, 36, 46, 0.96) 0%, rgba(21, 27, 34, 0.98) 100%);
+      border: 1px solid rgba(184, 125, 50, 0.55);
+      box-shadow: 0 0 34px rgba(240, 168, 56, 0.12), inset 0 1px 0 rgba(240, 168, 56, 0.14);
+    }
+
+    .ice-glow {
+      box-shadow: 0 0 24px rgba(92, 225, 230, 0.18);
+    }
+
+    .mythic-glow {
+      box-shadow: 0 0 32px rgba(240, 168, 56, 0.30);
+    }
+
+    .epic-glow {
+      box-shadow: 0 0 26px rgba(168, 85, 247, 0.24);
+    }
+
+    /* Runic Divider Ornament */
+    .runic-divider {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: #b87d32;
+      font-family: 'Cinzel', serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+    }
+    .runic-divider::before,
+    .runic-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #b87d32, rgba(92, 225, 230, 0.45), #b87d32, transparent);
+    }
+
+    /* Custom Range Slider Thumb */
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f0a838, #b87d32);
+      cursor: pointer;
+      border: 3px solid #0d1115;
+      box-shadow: 0 0 14px rgba(240, 168, 56, 0.75);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f0a838, #b87d32);
+      cursor: pointer;
+      border: 3px solid #0d1115;
+      box-shadow: 0 0 14px rgba(240, 168, 56, 0.75);
+    }
+
+    @keyframes popSlideUp {
+      0% { opacity: 0; transform: translateY(18px) scale(0.95); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .toast-enter {
+      animation: popSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @media print {
+      body { background: #ffffff !important; color: #0f172a !important; }
+      .no-print { display: none !important; }
+      .print-card {
+        border: 1px solid #cbd5e1 !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="text-slate-100 font-sans antialiased min-h-screen selection:bg-[#f0a838] selection:text-[#0d1115]">
+
+  <!-- Bottom-Right Toast Container (Runes, PBs, Garmin Sync & Notes) -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- =====================================================================
+       MODAL: BACKUP & DATA (#modal-backup)
+  ====================================================================== -->
+  <div id="modal-backup" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 no-print">
+    <div class="norse-card-bronze rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-5">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-[#f0a838]/15 border border-[#b87d32]/50 flex items-center justify-center text-[#f0a838]">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+              <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+              <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-rune text-base font-bold text-[#f0a838] tracking-wide">Saga Vault & Backup</h3>
+            <p class="text-[11px] text-slate-400">Export or restore your training plan, PBs & awakened runes</p>
+          </div>
+        </div>
+        <button type="button" id="closeBackupModalBtn" class="w-8 h-8 rounded-lg hover:bg-basalt-800 text-slate-400 hover:text-[#f0a838] text-xl leading-none flex items-center justify-center cursor-pointer">&times;</button>
+      </div>
+
+      <div class="space-y-3">
+        <button type="button" id="btn-export-json" class="w-full flex items-center justify-between p-3.5 rounded-xl bg-basalt-950 hover:bg-basalt-800 border border-[#382e24] hover:border-[#b87d32] transition text-left cursor-pointer group">
+          <div>
+            <div class="text-xs font-bold text-[#f0a838] group-hover:text-amber-300">Export JSON Backup</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">Download your active schedule, PBs, notes, and completed runs.</div>
+          </div>
+          <span class="font-mono text-[#f0a838] text-sm font-bold">↓</span>
+        </button>
+
+        <label class="w-full flex items-center justify-between p-3.5 rounded-xl bg-basalt-950 hover:bg-basalt-800 border border-[#382e24] hover:border-[#5ce1e6]/50 transition text-left cursor-pointer group">
+          <div>
+            <div class="text-xs font-bold text-[#5ce1e6] group-hover:text-cyan-200">Import JSON Backup</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">Restore a previously saved RunRune JSON backup file.</div>
+          </div>
+          <span class="font-mono text-[#5ce1e6] text-sm font-bold">↑</span>
+          <input type="file" id="importJsonInput" accept=".json" class="hidden" />
+        </label>
+      </div>
+
+      <div id="backupStatusText" class="hidden text-xs font-medium px-3 py-2 rounded-xl bg-[#34d399]/10 border border-[#34d399]/30 text-[#34d399]"></div>
+
+      <div class="flex justify-end pt-1">
+        <button type="button" id="doneBackupModalBtn" class="px-4 py-2 rounded-xl bg-basalt-800 hover:bg-basalt-700 text-slate-200 text-xs font-semibold transition cursor-pointer">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL: POST-RUN SAGA NOTES (#notesModal)
+  ====================================================================== -->
+  <div id="notesModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 no-print">
+    <div class="norse-card-bronze rounded-2xl max-w-md w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-2">
+        <h3 id="notesModalTitle" class="font-rune text-base font-bold text-[#f0a838]">Saga Chronicle Note</h3>
+        <button type="button" id="closeNotesBtn" class="w-8 h-8 rounded-lg hover:bg-basalt-800 text-slate-400 hover:text-[#f0a838] text-xl leading-none flex items-center justify-center cursor-pointer">&times;</button>
+      </div>
+      <p class="text-xs text-slate-400 mb-3">Record how your legs, breath, and pace felt on this trial.</p>
+      <textarea id="notesTextarea" rows="4" placeholder="e.g. Held steady cadence into the headwind, strong final 2 km..." class="w-full bg-basalt-950 border border-[#382e24] focus:border-[#f0a838] rounded-xl p-3 text-sm text-slate-100 outline-none mb-4"></textarea>
+      <div class="flex justify-end gap-2">
+        <button type="button" id="cancelNotesBtn" class="px-4 py-2 rounded-xl bg-basalt-800 hover:bg-basalt-700 text-slate-300 text-xs font-semibold transition cursor-pointer">Cancel</button>
+        <button type="button" id="saveNotesBtn" class="px-4 py-2 rounded-xl bg-gradient-to-r from-[#f0a838] to-[#b87d32] hover:brightness-110 text-[#0d1115] text-xs font-extrabold transition cursor-pointer">Save Note</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL: LOG / UPDATE PERSONAL BEST (#pbModal)
+  ====================================================================== -->
+  <div id="pbModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 no-print">
+    <div class="norse-card-bronze rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 id="pbModalTitle" class="font-rune text-base font-bold text-[#f0a838]">Carve Personal Best</h3>
+          <p id="pbModalSubtitle" class="text-[11px] text-slate-400">Inscribe your fastest official or time-trial finish.</p>
+        </div>
+        <button type="button" id="closePbModalBtn" class="w-8 h-8 rounded-lg hover:bg-basalt-800 text-slate-400 hover:text-[#f0a838] text-xl leading-none flex items-center justify-center cursor-pointer">&times;</button>
+      </div>
+
+      <!-- Custom Distance Fields -->
+      <div id="pbCustomFields" class="hidden grid-cols-1 sm:grid-cols-3 gap-2.5 bg-basalt-950 p-3 rounded-xl border border-[#382e24]">
+        <div class="sm:col-span-3">
+          <label for="pbCustomLabelInput" class="block text-[11px] font-semibold text-slate-400 mb-1">Distance / Trial Name</label>
+          <input type="text" id="pbCustomLabelInput" placeholder="e.g. 15K Fjord Trail, 5 Mile, 3000m" class="w-full bg-basalt-900 border border-[#382e24] focus:border-[#f0a838] rounded-lg px-3 py-2 text-xs text-slate-100 outline-none" />
+        </div>
+        <div class="sm:col-span-2">
+          <label for="pbCustomDistInput" class="block text-[11px] font-semibold text-slate-400 mb-1">Distance</label>
+          <input type="number" id="pbCustomDistInput" step="0.01" min="0.1" placeholder="e.g. 15" class="w-full bg-basalt-900 border border-[#382e24] focus:border-[#f0a838] rounded-lg px-3 py-2 font-mono text-xs text-slate-100 outline-none" />
+        </div>
+        <div>
+          <label for="pbCustomUnitSelect" class="block text-[11px] font-semibold text-slate-400 mb-1">Unit</label>
+          <select id="pbCustomUnitSelect" class="w-full bg-basalt-900 border border-[#382e24] focus:border-[#f0a838] rounded-lg px-2 py-2 text-xs text-slate-100 outline-none">
+            <option value="km">km</option>
+            <option value="mi">mi</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Finish Time Inputs (HH : MM : SS) -->
+      <div>
+        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Finish Time (Hours : Minutes : Seconds)</label>
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <input type="number" id="pbHoursInput" min="0" max="24" value="0" aria-label="Hours" class="w-full bg-basalt-950 border border-[#382e24] focus:border-[#f0a838] rounded-xl py-2.5 text-center font-mono text-base font-extrabold text-[#f0a838] outline-none" />
+            <span class="block text-center font-mono text-[10px] text-slate-500 mt-1">HH</span>
+          </div>
+          <div>
+            <input type="number" id="pbMinutesInput" min="0" max="59" value="22" aria-label="Minutes" class="w-full bg-basalt-950 border border-[#382e24] focus:border-[#f0a838] rounded-xl py-2.5 text-center font-mono text-base font-extrabold text-[#f0a838] outline-none" />
+            <span class="block text-center font-mono text-[10px] text-slate-500 mt-1">MM</span>
+          </div>
+          <div>
+            <input type="number" id="pbSecondsInput" min="0" max="59" value="30" aria-label="Seconds" class="w-full bg-basalt-950 border border-[#382e24] focus:border-[#f0a838] rounded-xl py-2.5 text-center font-mono text-base font-extrabold text-[#f0a838] outline-none" />
+            <span class="block text-center font-mono text-[10px] text-slate-500 mt-1">SS</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Date Achieved -->
+      <div>
+        <label for="pbDateInput" class="block text-xs font-semibold text-slate-300 mb-1">Date Achieved</label>
+        <input type="date" id="pbDateInput" class="w-full bg-basalt-950 border border-[#382e24] focus:border-[#f0a838] rounded-xl px-3.5 py-2 font-mono text-xs text-slate-100 outline-none [color-scheme:dark]" />
+      </div>
+
+      <!-- Optional Notes -->
+      <div>
+        <label for="pbNotesInput" class="block text-xs font-semibold text-slate-300 mb-1">Saga Notes (optional)</label>
+        <input type="text" id="pbNotesInput" placeholder="e.g. Flat coastal course, negative split final 2K" class="w-full bg-basalt-950 border border-[#382e24] focus:border-[#f0a838] rounded-xl px-3.5 py-2 text-xs text-slate-100 outline-none" />
+      </div>
+
+      <div id="pbValidationMsg" class="hidden text-xs font-semibold text-[#e05252] bg-[#e05252]/10 border border-[#e05252]/35 rounded-xl px-3 py-2"></div>
+
+      <div class="flex items-center justify-between gap-2 pt-2 border-t border-[#382e24]">
+        <button type="button" id="deletePbBtn" class="hidden px-3 py-2 rounded-xl bg-[#e05252]/15 hover:bg-[#e05252]/25 border border-[#e05252]/40 text-[#e05252] text-xs font-semibold transition cursor-pointer">
+          Clear Record
+        </button>
+        <div class="flex items-center gap-2 ml-auto">
+          <button type="button" id="cancelPbModalBtn" class="px-4 py-2 rounded-xl bg-basalt-800 hover:bg-basalt-700 text-slate-300 text-xs font-semibold transition cursor-pointer">Cancel</button>
+          <button type="button" id="savePbModalBtn" class="px-4 py-2 rounded-xl bg-gradient-to-r from-[#f0a838] to-[#b87d32] hover:brightness-110 text-[#0d1115] text-xs font-extrabold transition cursor-pointer">Save Record</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- =====================================================================
+       PAGE 1: DEDICATED FULL-SCREEN SETUP WIZARD (#page-setup)
+  ====================================================================== -->
+  <section id="page-setup" class="min-h-screen flex flex-col justify-between py-6 sm:py-10 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-3xl mx-auto w-full space-y-6">
+
+      <!-- Viking Brand Header -->
+      <div class="flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <!-- Forged Shield & Bindrune Crest -->
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#f0a838] via-[#b87d32] to-[#382e24] p-0.5 shadow-lg shadow-[#f0a838]/20">
+            <div class="w-full h-full bg-basalt-950 rounded-[14px] flex items-center justify-center">
+              <svg class="w-7 h-7 text-[#f0a838]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
+                <path d="M10 7v10M10 7l4.5 3.5L10 13.5M12.5 12l2.5 5" stroke="#5ce1e6" stroke-width="1.8"/>
+              </svg>
+            </div>
+          </div>
+          <div>
+            <div class="flex items-center gap-2.5">
+              <span class="font-rune text-2xl sm:text-3xl font-black tracking-widest bg-gradient-to-r from-[#f0a838] via-amber-300 to-[#5ce1e6] bg-clip-text text-transparent">RUNRUNE</span>
+              <span class="hidden sm:inline-block font-mono text-xs tracking-[0.22em] text-[#b87d32]">ᚱᚢᚾᚱᚢᚾᛖ</span>
+            </div>
+            <p class="text-xs text-slate-400">Norse Endurance Architect & Runic Trial Forger</p>
+          </div>
+        </div>
+
+        <!-- Shown only when editing an existing plan -->
+        <button type="button" id="cancelSetupBtn" class="hidden px-4 py-2.5 rounded-xl bg-basalt-900 hover:bg-basalt-800 border border-[#b87d32]/60 text-xs font-bold text-[#f0a838] transition cursor-pointer">
+          ← Back to Active Plan
+        </button>
+      </div>
+
+      <!-- Main Setup Card -->
+      <div class="norse-card-bronze rounded-3xl p-5 sm:p-8 space-y-7 relative overflow-hidden">
+        <!-- Decorative Elder Futhark Watermark -->
+        <div class="pointer-events-none select-none absolute top-3 right-5 font-mono text-3xl text-[#f0a838]/10">ᚱᚢᚾᚱᚢᚾᛖ</div>
+
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-rune font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-[#f0a838]/12 text-[#f0a838] border border-[#b87d32]/50 mb-2">
+            <span>⚔️</span> Saga Preparation
+          </span>
+          <h1 class="font-rune text-2xl sm:text-3xl font-extrabold text-slate-100 tracking-wide">Forge Your Training Saga</h1>
+          <p class="text-sm text-slate-400 mt-1">Select your trial distance, set your campaign timeline or target race date, and choose the days you run.</p>
+        </div>
+
+        <div class="runic-divider">ᚠ ᚢ ᚦ ᚨ ᚱ</div>
+
+        <!-- STEP 1: GOAL DISTANCE & WARRIOR RANK -->
+        <div class="space-y-4">
+          <div>
+            <label class="block font-rune text-xs font-bold uppercase tracking-wider text-[#f0a838] mb-3">1. Goal Distance & Experience Rank</label>
+            <div id="setupDistanceGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+
+          <div>
+            <label for="setupExperienceSelect" class="block text-xs font-semibold text-slate-400 mb-1.5">Warrior Rank (Experience Level)</label>
+            <select id="setupExperienceSelect" class="w-full bg-basalt-950 border border-[#382e24] focus:border-[#f0a838] rounded-xl px-4 py-3 text-sm font-medium text-slate-100 outline-none">
+              <option value="beginner">Beginner (Shield-Bearer) — Building Stamina & Steady Stride</option>
+              <option value="intermediate">Intermediate (Raider) — Consistent Runner Seeking Structure</option>
+              <option value="advanced">Advanced (Jarl) — High Volume & Peak Speedwork</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- STEP 2: TIMELINE & RACE DATE CALCULATOR -->
