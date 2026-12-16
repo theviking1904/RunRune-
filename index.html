@@ -112,14 +112,13 @@
       to { transform: rotate(360deg); }
     }
 
-    /* Massive Interactive Clickable Crest */
     .entry-clickable-crest {
       display: flex;
       align-items: center;
       justify-content: center;
       width: 140px;
       height: 140px;
-      margin: 0 auto 1.5rem;
+      margin: 0 auto 1.65rem;
       border-radius: 50%;
       background: linear-gradient(135deg, #181d29, #0c0e13);
       border: 3px solid var(--gold-bright);
@@ -134,16 +133,15 @@
     }
 
     .entry-clickable-crest::after {
-      content: "CLICK TO ENTER";
+      content: "TAP LOGO TO ENTER";
       position: absolute;
-      bottom: -22px;
+      bottom: -24px;
       font-size: 0.65rem;
       font-weight: 700;
       letter-spacing: 0.18em;
       color: var(--gold-primary);
       white-space: nowrap;
-      opacity: 0.8;
-      transition: opacity 0.2s ease;
+      opacity: 0.85;
     }
 
     .entry-clickable-crest:hover {
@@ -1040,7 +1038,7 @@
 <body>
 
   <!-- =========================================================
-       PAGE 0: VIKING ENTRY GATE
+       PAGE 0: VIKING ENTRY GATE (ALWAYS SHOWN FIRST)
        ========================================================= -->
   <section id="page-entry" class="entry-screen">
     <div class="entry-ring"></div>
@@ -1048,12 +1046,12 @@
 
     <div class="entry-card">
       <!-- Clickable Logo Crest -->
-      <div id="entry-clickable-logo" class="entry-clickable-crest" title="Click to Enter the Forge" role="button" aria-label="Enter RunRune">ᚱ</div>
-      
+      <div id="entry-clickable-logo" class="entry-clickable-crest" title="Click to Enter" role="button" tabindex="0" aria-label="Enter RunRune">ᚱ</div>
+
       <div class="entry-futhark">ᚠ ᚢ ᚦ ᚨ ᚱ ᚲ ᚷ ᚹ</div>
       <h1 class="entry-title">RunRune</h1>
       <p class="entry-tagline">
-        Every mile is carved in stone. Forge a custom training saga, awaken 24 Elder Futhark runes, and conquer your next race.
+        Every mile is carved in stone. Tap the rune crest to forge your training saga, awaken 24 Elder Futhark runes, and conquer your next race.
       </p>
 
       <div class="entry-pillars">
@@ -1091,9 +1089,10 @@
     <div class="setup-header">
       <div class="brand-glyph">ᚱ ᚢ ᚾ ᚱ ᚢ ᚾ ᛖ</div>
       <h1>RunRune</h1>
-      <p>Carve your training saga. Choose your target distance, forge your weekly schedule, and link your Garmin watch.</p>
-      <div id="setup-back-wrap" class="hidden" style="margin-top: 0.85rem;">
-        <button type="button" id="btn-back-to-app" class="btn btn-sm">← Back to Active Saga</button>
+      <p>Carve your training saga. Choose your target distance and forge your weekly schedule.</p>
+      <div style="display: flex; justify-content: center; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.85rem;">
+        <button type="button" id="btn-back-to-app" class="btn btn-sm hidden">← Back to Active Saga</button>
+        <button type="button" id="btn-reconfigure-garmin" class="btn btn-ice btn-sm hidden">⌚ Reconfigure Garmin API</button>
       </div>
     </div>
 
@@ -1179,7 +1178,7 @@
       </div>
 
       <!-- Card 3: Weekly Run Days & Long Run -->
-      <div class="saga-card">
+      <div class="saga-card" id="card-training-days">
         <h3 style="color: var(--gold-bright); margin-bottom: 0.85rem;">3. Training Days & Long Run</h3>
         <label class="field-label">Runs Per Week: <span id="freq-display" style="color: var(--gold-bright);">3 Days</span></label>
         <div class="freq-pills" id="freq-pills">
@@ -1208,11 +1207,11 @@
         </div>
       </div>
 
-      <!-- Card 4: Garmin Connect Bridge -->
-      <div class="saga-card">
+      <!-- Card 4: Garmin Connect Bridge (Auto-hides once configured) -->
+      <div class="saga-card" id="card-garmin-setup">
         <h3 style="color: var(--gold-bright); margin-bottom: 0.45rem;">4. Garmin Connect Bridge (Optional)</h3>
         <p style="font-size: 0.83rem; color: var(--text-ash); margin-bottom: 0.85rem;">
-          Link your Cloudflare Worker URL to auto-sync runs from Garmin Connect with one tap on the main dashboard.
+          Link your Cloudflare Worker URL once to auto-sync runs from Garmin Connect with one tap on the main dashboard.
         </p>
 
         <div style="margin-bottom: 0.7rem;">
@@ -1555,6 +1554,7 @@
 
       let activeNoteWorkoutId = null;
       let activePbTarget = null;
+      let forceShowGarminCard = false;
 
       /* ---------------- UTILITIES ---------------- */
       function toISODate(dateObj) {
@@ -1628,11 +1628,40 @@
         }
       }
 
+      /* ---------------- GARMIN CARD VISIBILITY ---------------- */
+      function isGarminConfigured() {
+        return Boolean(
+          state.garmin &&
+          (state.garmin.workerUrl || "").trim().length > 0 &&
+          (state.garmin.appSecret || "").trim().length > 0
+        );
+      }
+
+      function updateGarminWizardVisibility() {
+        const configured = isGarminConfigured();
+        const garminCard = document.getElementById("card-garmin-setup");
+        const daysCard = document.getElementById("card-training-days");
+        const reconfigBtn = document.getElementById("btn-reconfigure-garmin");
+
+        if (configured && !forceShowGarminCard) {
+          garminCard.classList.add("hidden");
+          daysCard.classList.add("setup-full");
+          reconfigBtn.classList.remove("hidden");
+        } else {
+          garminCard.classList.remove("hidden");
+          daysCard.classList.remove("setup-full");
+          reconfigBtn.classList.add("hidden");
+        }
+      }
+
       /* ---------------- ENTRY SCREEN LOGIC ---------------- */
       function showPage(pageId) {
         ["page-entry", "page-setup", "page-app"].forEach((id) => {
           document.getElementById(id).classList.toggle("hidden", id !== pageId);
         });
+        if (pageId === "page-setup") {
+          updateGarminWizardVisibility();
+        }
       }
 
       function refreshEntryGate() {
@@ -1684,6 +1713,7 @@
 
         syncDayCheckboxesUI();
         updateRaceRecommendation();
+        updateGarminWizardVisibility();
       }
 
       function syncDayCheckboxesUI() {
@@ -2301,8 +2331,9 @@
         const secret = (state.garmin.appSecret || "").trim();
 
         if (!url || !secret) {
-          showToast("Configure your Cloudflare Worker URL & passphrase in <strong>Edit Plan → Garmin Connect Bridge</strong> first.");
-          document.getElementById("setup-back-wrap").classList.remove("hidden");
+          forceShowGarminCard = true;
+          showToast("Enter your Cloudflare Worker URL & passphrase in the Setup Wizard first.");
+          document.getElementById("btn-back-to-app").classList.remove("hidden");
           showPage("page-setup");
           return;
         }
@@ -2350,11 +2381,19 @@
         showPage("page-entry");
 
         // Clickable Logo Crest & Enter Button
-        document.getElementById("entry-clickable-logo").addEventListener("click", handleEntryAction);
+        const logoEl = document.getElementById("entry-clickable-logo");
+        logoEl.addEventListener("click", handleEntryAction);
+        logoEl.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            handleEntryAction();
+          }
+        });
         document.getElementById("btn-enter-app").addEventListener("click", handleEntryAction);
 
         document.getElementById("btn-entry-new-plan").addEventListener("click", () => {
-          document.getElementById("setup-back-wrap").classList.remove("hidden");
+          forceShowGarminCard = false;
+          document.getElementById("btn-back-to-app").classList.remove("hidden");
           showPage("page-setup");
         });
 
@@ -2362,6 +2401,12 @@
         document.getElementById("btn-logo-home").addEventListener("click", () => {
           refreshEntryGate();
           showPage("page-entry");
+        });
+
+        // Reconfigure Garmin button inside Setup Wizard
+        document.getElementById("btn-reconfigure-garmin").addEventListener("click", () => {
+          forceShowGarminCard = true;
+          updateGarminWizardVisibility();
         });
 
         // Distance tiles
@@ -2430,13 +2475,20 @@
           });
         });
 
-        // Save Garmin settings in Setup Wizard
+        // Save Garmin settings in Setup Wizard & auto-hide card
         document.getElementById("btn-save-garmin").addEventListener("click", () => {
-          state.garmin.workerUrl = document.getElementById("garmin-worker-url").value.trim();
-          state.garmin.appSecret = document.getElementById("garmin-app-secret").value.trim();
+          const urlVal = document.getElementById("garmin-worker-url").value.trim();
+          const secVal = document.getElementById("garmin-app-secret").value.trim();
+          if (!urlVal || !secVal) {
+            showToast("Enter both your Cloudflare Worker URL and passphrase to save.");
+            return;
+          }
+          state.garmin.workerUrl = urlVal;
+          state.garmin.appSecret = secVal;
           saveState();
-          document.getElementById("garmin-setup-status").textContent = "✓ Saved locally";
-          showToast("Garmin Connect bridge settings saved.");
+          forceShowGarminCard = false;
+          updateGarminWizardVisibility();
+          showToast("⌚ Garmin Connect linked! Setup card hidden.");
         });
 
         // Sample test sync
@@ -2465,8 +2517,13 @@
 
         // Forge Plan button
         document.getElementById("btn-forge-plan").addEventListener("click", () => {
-          state.garmin.workerUrl = document.getElementById("garmin-worker-url").value.trim();
-          state.garmin.appSecret = document.getElementById("garmin-app-secret").value.trim();
+          const urlField = document.getElementById("garmin-worker-url");
+          const secField = document.getElementById("garmin-app-secret");
+          if (urlField && secField && (urlField.value.trim() || secField.value.trim())) {
+            state.garmin.workerUrl = urlField.value.trim();
+            state.garmin.appSecret = secField.value.trim();
+          }
+          forceShowGarminCard = false;
           const newPlan = buildTrainingPlan();
           if (!newPlan) return;
           state.plan = newPlan;
@@ -2479,7 +2536,8 @@
 
         // Edit Plan / Back to App
         document.getElementById("btn-edit-setup").addEventListener("click", () => {
-          document.getElementById("setup-back-wrap").classList.remove("hidden");
+          forceShowGarminCard = false;
+          document.getElementById("btn-back-to-app").classList.remove("hidden");
           showPage("page-setup");
         });
 
