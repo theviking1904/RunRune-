@@ -90,20 +90,20 @@
 
     .entry-ring {
       position: absolute;
-      width: 540px;
-      height: 540px;
+      width: 580px;
+      height: 580px;
       border-radius: 50%;
-      border: 1px dashed rgba(212, 163, 69, 0.18);
-      animation: slowSpin 60s linear infinite;
+      border: 1px dashed rgba(212, 163, 69, 0.15);
+      animation: slowSpin 70s linear infinite;
       pointer-events: none;
     }
 
     .entry-ring-inner {
       position: absolute;
-      width: 410px;
-      height: 410px;
+      width: 440px;
+      height: 440px;
       border-radius: 50%;
-      border: 1px solid rgba(78, 168, 222, 0.14);
+      border: 1px solid rgba(78, 168, 222, 0.12);
       pointer-events: none;
     }
 
@@ -112,15 +112,49 @@
       to { transform: rotate(360deg); }
     }
 
-    @keyframes pulseGlow {
-      0%, 100% {
-        box-shadow: 0 0 26px rgba(212, 163, 69, 0.28), inset 0 0 18px rgba(212, 163, 69, 0.15);
-        transform: translateY(0);
-      }
-      50% {
-        box-shadow: 0 0 42px rgba(243, 198, 105, 0.48), inset 0 0 24px rgba(212, 163, 69, 0.25);
-        transform: translateY(-3px);
-      }
+    /* Massive Interactive Clickable Crest */
+    .entry-clickable-crest {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 140px;
+      height: 140px;
+      margin: 0 auto 1.5rem;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #181d29, #0c0e13);
+      border: 3px solid var(--gold-bright);
+      font-size: 4.8rem;
+      font-family: 'Cinzel', serif;
+      color: var(--gold-bright);
+      cursor: pointer;
+      user-select: none;
+      position: relative;
+      box-shadow: 0 0 30px rgba(212, 163, 69, 0.35), inset 0 0 20px rgba(212, 163, 69, 0.2);
+      transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .entry-clickable-crest::after {
+      content: "CLICK TO ENTER";
+      position: absolute;
+      bottom: -22px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: var(--gold-primary);
+      white-space: nowrap;
+      opacity: 0.8;
+      transition: opacity 0.2s ease;
+    }
+
+    .entry-clickable-crest:hover {
+      transform: scale(1.08);
+      border-color: #ffe6a3;
+      box-shadow: 0 0 45px rgba(243, 198, 105, 0.6), inset 0 0 25px rgba(212, 163, 69, 0.3);
+      color: #fff;
+    }
+
+    .entry-clickable-crest:active {
+      transform: scale(0.96);
     }
 
     .entry-card {
@@ -131,24 +165,9 @@
       background: linear-gradient(180deg, rgba(20, 23, 31, 0.94), rgba(12, 14, 18, 0.97));
       border: 1px solid var(--border-gold);
       border-radius: 14px;
-      padding: 2.35rem 1.75rem;
+      padding: 2.5rem 1.85rem;
       text-align: center;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
-    }
-
-    .entry-crest {
-      width: 96px;
-      height: 96px;
-      margin: 0 auto 1.15rem;
-      border-radius: 22px;
-      background: linear-gradient(145deg, #161a24, #0b0d11);
-      border: 2px solid var(--gold-bright);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 3.1rem;
-      color: var(--gold-bright);
-      animation: pulseGlow 3.6s ease-in-out infinite;
     }
 
     .entry-futhark {
@@ -1028,7 +1047,9 @@
     <div class="entry-ring-inner"></div>
 
     <div class="entry-card">
-      <div class="entry-crest" aria-hidden="true">ᚱ</div>
+      <!-- Clickable Logo Crest -->
+      <div id="entry-clickable-logo" class="entry-clickable-crest" title="Click to Enter the Forge" role="button" aria-label="Enter RunRune">ᚱ</div>
+      
       <div class="entry-futhark">ᚠ ᚢ ᚦ ᚨ ᚱ ᚲ ᚷ ᚹ</div>
       <h1 class="entry-title">RunRune</h1>
       <p class="entry-tagline">
@@ -1535,77 +1556,6 @@
       let activeNoteWorkoutId = null;
       let activePbTarget = null;
 
-      /* ---------------- PNG ICON GENERATOR ---------------- */
-      function generateRuneAppIcons() {
-        try {
-          const size = 512;
-          const canvas = document.createElement("canvas");
-          canvas.width = size;
-          canvas.height = size;
-          const ctx = canvas.getContext("2d");
-          if (!ctx) return;
-
-          // Dark basalt background
-          ctx.fillStyle = "#0c0e12";
-          ctx.fillRect(0, 0, size, size);
-
-          // Forged gold gradient
-          const grad = ctx.createLinearGradient(0, 0, size, size);
-          grad.addColorStop(0, "#f3c669");
-          grad.addColorStop(1, "#b8862d");
-
-          // Outer rune border frame
-          ctx.strokeStyle = grad;
-          ctx.lineWidth = 18;
-          ctx.strokeRect(28, 28, size - 56, size - 56);
-
-          // Carved Raidho (ᚱ) glyph
-          ctx.strokeStyle = grad;
-          ctx.lineWidth = 42;
-          ctx.lineCap = "round";
-          ctx.lineJoin = "round";
-          ctx.beginPath();
-          ctx.moveTo(190, 115);
-          ctx.lineTo(190, 397);
-          ctx.moveTo(190, 125);
-          ctx.lineTo(325, 205);
-          ctx.lineTo(190, 275);
-          ctx.moveTo(235, 250);
-          ctx.lineTo(335, 397);
-          ctx.stroke();
-
-          const pngUrl = canvas.toDataURL("image/png");
-
-          const fav = document.getElementById("app-favicon");
-          const apple = document.getElementById("app-apple-icon");
-          if (fav) fav.href = pngUrl;
-          if (apple) apple.href = pngUrl;
-
-          const manifest = {
-            name: "RunRune — Running Saga",
-            short_name: "RunRune",
-            start_url: window.location.href,
-            display: "standalone",
-            background_color: "#0c0e12",
-            theme_color: "#0c0e12",
-            icons: [
-              {
-                src: pngUrl,
-                sizes: "512x512",
-                type: "image/png",
-                purpose: "any maskable"
-              }
-            ]
-          };
-
-          const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
-          const manifestEl = document.getElementById("app-manifest");
-          if (manifestEl) manifestEl.href = URL.createObjectURL(blob);
-        } catch (err) {
-          console.warn("Icon generation skipped:", err);
-        }
-      }
-
       /* ---------------- UTILITIES ---------------- */
       function toISODate(dateObj) {
         const y = dateObj.getFullYear();
@@ -1701,6 +1651,14 @@
           banner.classList.add("hidden");
           enterBtn.textContent = "⚔️ Enter the Forge →";
           newPlanBtn.classList.add("hidden");
+        }
+      }
+
+      function handleEntryAction() {
+        if (state.plan && Array.isArray(state.plan.workouts)) {
+          renderDashboard();
+        } else {
+          showPage("page-setup");
         }
       }
 
@@ -2381,7 +2339,6 @@
 
       /* ---------------- EVENT LISTENERS ---------------- */
       document.addEventListener("DOMContentLoaded", () => {
-        generateRuneAppIcons();
         loadState();
         initSetupDefaults();
         renderPaceTable();
@@ -2392,14 +2349,9 @@
         refreshEntryGate();
         showPage("page-entry");
 
-        // Entry Gate Buttons
-        document.getElementById("btn-enter-app").addEventListener("click", () => {
-          if (state.plan && Array.isArray(state.plan.workouts)) {
-            renderDashboard();
-          } else {
-            showPage("page-setup");
-          }
-        });
+        // Clickable Logo Crest & Enter Button
+        document.getElementById("entry-clickable-logo").addEventListener("click", handleEntryAction);
+        document.getElementById("btn-enter-app").addEventListener("click", handleEntryAction);
 
         document.getElementById("btn-entry-new-plan").addEventListener("click", () => {
           document.getElementById("setup-back-wrap").classList.remove("hidden");
